@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BWC App — Style Guide v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+/* ─── Reset & Base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  /* Light Mode */
+  --clr-black:      #000000;
+  --clr-white:      #FFFFFF;
+  --clr-off-white:  #F0F0F0;
+  --clr-green:      #064E3B;
+  --clr-yellow:     #F59E0B;
+  --clr-blue:       #1B42AC;
+  --clr-red-dark:   #7F0000;
+  --clr-red:        #991B1B;
+  --clr-alert-red:  #DC2626;
+  /* Dark Mode */
+  --clr-dark-bg:    #171D1B;
+  --clr-dark-surf:  #323232;
+  --clr-dark-surf2: #2A2A2A;
+  /* Semantic */
+  --clr-recording:  #DC2626;
+  --clr-broadcast:  #1B42AC;
+  --clr-emergency:  #7F0000;
+  --clr-safe:       #064E3B;
+  /* Layout */
+  --page-bg: #F6F5F5;
+  --border:  #D9D3D3;
+  --radius:  8px;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: var(--page-bg);
+  color: var(--clr-black);
+  line-height: 1.5;
+}
+
+/* ─── Page Structure ────────────────────────────────────────────── */
+.page-header {
+  background: var(--clr-black);
+  color: var(--clr-white);
+  padding: 48px 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.page-header h1 {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 700;
+  font-size: 48px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.page-header .meta {
+  font-size: 13px;
+  color: #888;
+  text-align: right;
+  line-height: 1.8;
+}
+.page-header .meta strong { color: var(--clr-yellow); }
+
+nav.toc {
+  background: var(--clr-black);
+  border-top: 1px solid #222;
+  padding: 0 64px;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+nav.toc a {
+  color: #888;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 20px;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+nav.toc a:hover { color: var(--clr-white); border-bottom-color: var(--clr-yellow); }
+
+main { max-width: 1200px; margin: 0 auto; padding: 0 64px 96px; }
+
+/* ─── Section ───────────────────────────────────────────────────── */
+section {
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: 3px solid var(--clr-black);
+}
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 6px;
+}
+section > h2 {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 32px;
+  letter-spacing: -0.01em;
+}
+h3.subsection {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #888;
+  margin: 40px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ─── Color Palette ─────────────────────────────────────────────── */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+.swatch {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+.swatch-color {
+  height: 96px;
+  display: flex;
+  align-items: flex-end;
+  padding: 8px;
+}
+.swatch-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.2);
+}
+.swatch-badge.dark { background: rgba(0,0,0,0.25); color: #000; }
+.swatch-info {
+  background: white;
+  padding: 10px 12px;
+}
+.swatch-name { font-size: 13px; font-weight: 700; }
+.swatch-hex  { font-family: 'Roboto Mono', monospace; font-size: 11px; color: #666; margin-top: 2px; }
+.swatch-use  { font-size: 10px; color: #888; margin-top: 4px; line-height: 1.3; }
+
+/* ─── Contrast Table ────────────────────────────────────────────── */
+.contrast-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.contrast-table th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #888;
+  padding: 8px 12px;
+  border-bottom: 2px solid var(--clr-black);
+}
+.contrast-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.contrast-table tr:hover td { background: rgba(0,0,0,0.02); }
+.swatch-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(0,0,0,0.15);
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 100px;
+}
+.badge.aaa  { background: #064E3B; color: white; }
+.badge.aa   { background: #1B42AC; color: white; }
+.badge.aal  { background: #F59E0B; color: black; }
+.badge.fail { background: #7F0000; color: white; }
+.ratio { font-family: 'Roboto Mono', monospace; font-weight: 700; font-size: 14px; }
+
+.preview-pair {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 32px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* ─── Typography ────────────────────────────────────────────────── */
+.type-scale { display: flex; flex-direction: column; gap: 0; }
+.type-row {
+  display: grid;
+  grid-template-columns: 220px 1fr 280px;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.type-row:last-child { border-bottom: none; }
+.type-meta { }
+.type-meta .role { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.type-meta .specs {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 10px;
+  color: #666;
+  line-height: 1.8;
+}
+.type-preview { }
+.type-usage {
+  font-size: 11px;
+  color: #888;
+  line-height: 1.6;
+  border-left: 2px solid var(--border);
+  padding-left: 16px;
+}
+
+/* ─── Grid Spec ─────────────────────────────────────────────────── */
+.grid-demo {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+.device-frame {
+  width: 180px;
+  height: 320px;
+  background: var(--clr-black);
+  border-radius: 16px;
+  padding: 12px 10px;
+  flex-shrink: 0;
+  position: relative;
+}
+.device-screen {
+  width: 100%;
+  height: 100%;
+  background: #F0F0F0;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.device-statusbar {
+  height: 14px;
+  background: var(--clr-black);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 6px;
+  gap: 3px;
+}
+.device-statusbar span { width: 6px; height: 6px; background: white; border-radius: 1px; opacity: 0.7; }
+.device-content {
+  flex: 1;
+  position: relative;
+  display: flex;
+}
+.col-line {
+  position: absolute;
+  top: 0; bottom: 0;
+  border-left: 1px dashed rgba(27, 66, 172, 0.4);
+  pointer-events: none;
+}
+.device-bottomnav {
+  height: 28px;
+  background: white;
+  border-top: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 8px;
+}
+.device-bottomnav span { width: 20px; height: 4px; background: #ccc; border-radius: 2px; }
+.device-bottomnav span.active { background: var(--clr-blue); }
+.grid-specs { flex: 1; }
+.spec-list { display: flex; flex-direction: column; gap: 0; }
+.spec-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.spec-row:last-child { border-bottom: none; }
+.spec-label { font-weight: 700; color: #888; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; padding-top: 2px; }
+.spec-value { font-family: 'Roboto Mono', monospace; font-size: 13px; }
+.spec-value small { font-family: 'Roboto', sans-serif; font-size: 11px; color: #888; display: block; margin-top: 2px; }
+
+/* ─── Icons ─────────────────────────────────────────────────────── */
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+.icon-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.icon-symbol {
+  width: 48px; height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+.icon-svg {
+  width: 24px; height: 24px;
+}
+.icon-label { font-size: 11px; font-weight: 700; text-align: center; }
+.icon-name  { font-family: 'Roboto Mono', monospace; font-size: 9px; color: #888; text-align: center; margin-top: 2px; }
+.icon-use   { font-size: 9px; color: #aaa; text-align: center; line-height: 1.4; }
+.icon-card.warn { border-color: var(--clr-yellow); }
+.icon-card.warn .icon-symbol { color: var(--clr-yellow); }
+
+/* ─── Components ────────────────────────────────────────────────── */
+.component-block {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.component-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.component-header h4 { font-size: 14px; font-weight: 700; }
+.component-header .desc { font-size: 11px; color: #888; }
+.component-body { padding: 24px 20px; }
+
+.states-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.state-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.state-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #888;
+}
+.state-annotation {
+  font-size: 10px;
+  color: #aaa;
+  text-align: center;
+  max-width: 120px;
+  line-height: 1.4;
+}
+
+/* Component: Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  min-width: 120px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.025em;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-primary   { background: var(--clr-blue); color: white; }
+.btn-secondary { background: transparent; color: var(--clr-blue); border: 2px solid var(--clr-blue); }
+.btn-danger    { background: var(--clr-red-dark); color: white; }
+.btn-ghost     { background: transparent; color: var(--clr-black); border: 2px solid var(--clr-black); }
+.btn-disabled  { background: #D5D5D5; color: #9E9E9E; cursor: not-allowed; }
+.btn-pressed   { background: #0E347A; color: white; }
+.btn-sm { height: 40px; min-width: 80px; font-size: 13px; padding: 0 16px; }
+
+/* Component: FAB */
+.fab {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.fab-primary  { background: var(--clr-blue); color: white; }
+.fab-record   { background: var(--clr-recording); color: white; }
+.fab-disabled { background: #D5D5D5; color: #9E9E9E; cursor: not-allowed; box-shadow: none; }
+.fab-active   { background: #0E347A; color: white; }
+
+/* Component: Bottom Nav */
+.bottom-nav {
+  display: flex;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+  width: 360px;
+}
+.nav-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0 8px;
+  gap: 4px;
+  cursor: pointer;
+}
+.nav-tab .tab-icon { font-size: 20px; line-height: 1; }
+.nav-tab .tab-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #888; }
+.nav-tab.selected .tab-label { color: var(--clr-blue); }
+.nav-tab.selected .tab-icon  { color: var(--clr-blue); }
+.nav-tab.selected { position: relative; }
+.nav-tab.selected::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 20%; right: 20%;
+  height: 3px;
+  background: var(--clr-blue);
+  border-radius: 0 0 3px 3px;
+}
+.nav-tab.disabled .tab-label,
+.nav-tab.disabled .tab-icon  { color: #ccc; cursor: not-allowed; }
+
+/* Component: Recording Indicator */
+.rec-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rec-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.rec-off    { background: #E8E8E8; color: #888; }
+.rec-off .rec-dot    { background: #ccc; }
+.rec-active { background: #7F0000; color: white; }
+.rec-active .rec-dot { background: white; animation: blink 1s infinite; }
+.rec-prebuf { background: var(--clr-yellow); color: black; }
+.rec-prebuf .rec-dot { background: black; }
+.rec-paused { background: #1B42AC; color: white; }
+.rec-paused .rec-dot { background: white; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* Component: Status Bar */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 8px 8px 0 0;
+}
+.status-bar .status-left  { display: flex; align-items: center; gap: 8px; }
+.status-bar .status-right { display: flex; align-items: center; gap: 6px; }
+.status-bar .station-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: var(--clr-yellow);
+  color: black;
+}
+.sb-normal  { background: var(--clr-black); color: white; }
+.sb-warning { background: #78350F; color: white; }
+.sb-critical{ background: var(--clr-red-dark); color: white; }
+
+/* Component: Emergency Alert */
+.emergency-card {
+  background: var(--clr-red-dark);
+  color: white;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 320px;
+}
+.emergency-card .ec-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.emergency-card .ec-icon { font-size: 24px; }
+.emergency-card .ec-title { font-size: 16px; font-weight: 700; }
+.emergency-card .ec-subtitle { font-size: 11px; opacity: 0.8; }
+.emergency-card .ec-meta { font-size: 11px; opacity: 0.7; margin-bottom: 16px; line-height: 1.6; }
+.emergency-card .ec-actions { display: flex; gap: 8px; }
+.emergency-card .ec-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+}
+.ec-btn-ack  { background: white; color: var(--clr-red-dark); }
+.ec-btn-dis  { background: rgba(255,255,255,0.2); color: white; }
+
+/* Component: Notification Items */
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background: white;
+  border-left: 4px solid transparent;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 4px;
+}
+.notif-icon {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.notif-body { flex: 1; }
+.notif-title { font-size: 13px; font-weight: 700; }
+.notif-desc  { font-size: 11px; color: #666; margin-top: 2px; }
+.notif-time  { font-size: 10px; color: #aaa; margin-top: 4px; }
+.notif-info     { border-color: var(--clr-blue); }
+.notif-info .notif-icon { background: #EEF2FF; color: var(--clr-blue); }
+.notif-success  { border-color: var(--clr-green); }
+.notif-success .notif-icon { background: #ECFDF5; color: var(--clr-green); }
+.notif-warning  { border-color: var(--clr-yellow); }
+.notif-warning .notif-icon { background: #FFFBEB; color: #92400E; }
+.notif-critical { border-color: var(--clr-red-dark); }
+.notif-critical .notif-icon { background: #FEF2F2; color: var(--clr-red-dark); }
+.criticality-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.crit-info     { background: var(--clr-blue); }
+.crit-success  { background: var(--clr-green); }
+.crit-warning  { background: var(--clr-yellow); }
+.crit-critical { background: var(--clr-red-dark); }
+
+/* Component: RT Broadcast Button */
+.rt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.025em;
+}
+.rt-idle      { background: var(--clr-blue); color: white; }
+.rt-streaming { background: var(--clr-red-dark); color: white; }
+.rt-error     { background: var(--clr-off-white); color: var(--clr-red); border: 2px solid var(--clr-red); }
+.rt-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: white;
+  flex-shrink: 0;
+}
+.rt-streaming .rt-dot { animation: blink 1s infinite; }
+
+/* Component: Covert / Ghost Mode */
+.covert-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  max-width: 320px;
+}
+.covert-off { background: var(--clr-off-white); color: #666; border: 1px solid var(--border); }
+.covert-on  { background: #1A1A1A; color: #888; border: 1px solid #333; }
+.covert-on .covert-label { color: #555; }
+.covert-toggle {
+  width: 40px; height: 22px;
+  border-radius: 11px;
+  position: relative;
+  cursor: pointer;
+}
+.toggle-off { background: #ccc; }
+.toggle-on  { background: #444; }
+.toggle-knob {
+  position: absolute;
+  top: 3px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: white;
+  transition: left 0.2s;
+}
+.toggle-off .toggle-knob { left: 3px; }
+.toggle-on  .toggle-knob { left: 21px; }
+
+/* Component: Tag Chip */
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1.5px solid;
+}
+.tag-default  { border-color: var(--clr-blue); color: var(--clr-blue); background: #EEF2FF; }
+.tag-active   { border-color: var(--clr-blue); color: white; background: var(--clr-blue); }
+.tag-disabled { border-color: #ccc; color: #aaa; background: #f5f5f5; }
+
+/* Component: Programmable Button */
+.prog-btn-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  max-width: 280px;
+  background: white;
+}
+.prog-btn-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin-bottom: 8px; }
+.prog-btn-action { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.prog-btn-desc { font-size: 11px; color: #888; line-height: 1.4; }
+.prog-btn-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+/* ─── Dark Mode Section ─────────────────────────────────────────── */
+.dark-preview {
+  background: var(--clr-dark-bg);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+.dark-preview * { color: var(--clr-white); }
+.dark-preview .status-bar { background: #0D1210; }
+.dark-preview .bottom-nav { background: var(--clr-dark-surf); border-color: #444; }
+.dark-preview .nav-tab .tab-label { color: #aaa; }
+.dark-preview .nav-tab.selected .tab-label { color: var(--clr-yellow); }
+.dark-preview .nav-tab.selected .tab-icon  { color: var(--clr-yellow); }
+.dark-preview .nav-tab.selected::after { background: var(--clr-yellow); }
+
+/* ─── Interaction Specs ─────────────────────────────────────────── */
+.interaction-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.interaction-table th {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #888;
+  padding: 8px 12px; border-bottom: 2px solid var(--clr-black); text-align: left;
+}
+.interaction-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.interaction-table td:first-child { font-weight: 700; }
+.tag-gesture {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #EEF2FF;
+  color: var(--clr-blue);
+  margin-right: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ─── Screen Inventory ──────────────────────────────────────────── */
+.screen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+.screen-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.screen-card .sc-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.screen-card .sc-state { font-size: 10px; font-family: 'Roboto Mono', monospace; color: var(--clr-blue); margin-bottom: 6px; }
+.screen-card .sc-flow { font-size: 10px; color: #888; line-height: 1.5; }
+.screen-card.incomplete { border-color: var(--clr-yellow); }
+.screen-card.incomplete .sc-name::after {
+  content: ' ⚠';
+  color: var(--clr-yellow);
+  font-size: 11px;
+}
+
+/* ─── Callout ───────────────────────────────────────────────────── */
+.callout {
+  border-left: 4px solid;
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 16px 0;
+}
+.callout-warn { border-color: var(--clr-yellow); background: #FFFBEB; }
+.callout-info { border-color: var(--clr-blue); background: #EEF2FF; }
+.callout strong { display: block; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ─── Footer ────────────────────────────────────────────────────── */
+footer {
+  background: var(--clr-black);
+  color: #666;
+  padding: 32px 64px;
+  font-size: 11px;
+  margin-top: 96px;
+  display: flex;
+  justify-content: space-between;
+}
+footer span { color: var(--clr-yellow); }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="page-header">
+  <div>
+    <div class="section-label">CIM 422/622 · Midterm Project</div>
+    <h1>Body Worn<br>Camera UI</h1>
+    <div style="margin-top:16px;font-size:13px;color:#888;">Style Guide v2 &mdash; Grad Requirements</div>
+  </div>
+  <div class="meta">
+    <strong>Device Target</strong><br>
+    Android OS<br>
+    3.2" · 360×640 px · 229 ppi<br>
+    Touch + Physical Controls<br>
+    <br>
+    <strong>Users</strong><br>
+    Police · Highway Patrol<br>
+    Corrections Officers<br>
+    <br>
+    <strong>Mode Support</strong><br>
+    Light · Dark · Covert
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#colors">Colors</a>
+  <a href="#contrast">Contrast</a>
+  <a href="#typography">Typography</a>
+  <a href="#grid">Grid</a>
+  <a href="#icons">Icons</a>
+  <a href="#components">Components</a>
+  <a href="#dark">Dark Mode</a>
+  <a href="#interactions">Interactions</a>
+  <a href="#screens">Screens</a>
+</nav>
+
+<main>
+
+<!-- ══════════ 1. COLORS ══════════ -->
+<section id="colors">
+  <div class="section-label">01</div>
+  <h2>Color Palette</h2>
+
+  <h3 class="subsection">Light Mode</h3>
+  <div class="color-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#000000;">
+        <span class="swatch-badge" style="color:white;">Primary</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Black</div>
+        <div class="swatch-hex">#000000</div>
+        <div class="swatch-use">Primary text, backgrounds, status bar</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FFFFFF;border:1px solid #eee;">
+        <span class="swatch-badge dark">Surface</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">White</div>
+        <div class="swatch-hex">#FFFFFF</div>
+        <div class="swatch-use">Screen surface, cards, nav bar</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F0F0F0;border:1px solid #eee;">
+        <span class="swatch-badge dark">Background</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Off-White</div>
+        <div class="swatch-hex">#F0F0F0</div>
+        <div class="swatch-use">Page background, secondary surfaces</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1B42AC;">
+        <span class="swatch-badge" style="color:white;">Primary Action</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Blue</div>
+        <div class="swatch-hex">#1B42AC</div>
+        <div class="swatch-use">Buttons, nav active, RT broadcast idle</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F59E0B;">
+        <span class="swatch-badge dark">Accent</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Yellow</div>
+        <div class="swatch-hex">#F59E0B</div>
+        <div class="swatch-use">Station badge, pre-buffer, alerts, warnings</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#064E3B;">
+        <span class="swatch-badge" style="color:white;">Status</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Green</div>
+        <div class="swatch-hex">#064E3B</div>
+        <div class="swatch-use">Upload success, safe states, confirmations</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#7F0000;">
+        <span class="swatch-badge" style="color:white;">Emergency</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Dark Red</div>
+        <div class="swatch-hex">#7F0000</div>
+        <div class="swatch-use">Emergency alerts, destructive actions</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#991B1B;">
+        <span class="swatch-badge" style="color:white;">Recording</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Red</div>
+        <div class="swatch-hex">#991B1B</div>
+        <div class="swatch-use">Active recording indicator</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#DC2626;">
+        <span class="swatch-badge" style="color:white;">Alert</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Alert Red</div>
+        <div class="swatch-hex">#DC2626</div>
+        <div class="swatch-use">Critical system notifications, error states</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="subsection">Dark Mode</h3>
+  <div class="color-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#171D1B;">
+        <span class="swatch-badge" style="color:#888;">BG</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Dark Background</div>
+        <div class="swatch-hex">#171D1B</div>
+        <div class="swatch-use">Page/canvas background in dark mode</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#323232;">
+        <span class="swatch-badge" style="color:#aaa;">Surface</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Dark Surface</div>
+        <div class="swatch-hex">#323232</div>
+        <div class="swatch-use">Cards, nav bar, elevated surfaces</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FFFFFF;border:1px solid #333;">
+        <span class="swatch-badge dark">Text</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">White (on dark)</div>
+        <div class="swatch-hex">#FFFFFF</div>
+        <div class="swatch-use">Primary text on dark surfaces</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F59E0B;">
+        <span class="swatch-badge dark">Accent</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Yellow (retained)</div>
+        <div class="swatch-hex">#F59E0B</div>
+        <div class="swatch-use">Nav active state, station badge — use on dark BG only</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#7F0000;">
+        <span class="swatch-badge" style="color:white;">Emergency</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Dark Red (retained)</div>
+        <div class="swatch-hex">#7F0000</div>
+        <div class="swatch-use">Emergency states — unchanged across modes</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#DC2626;">
+        <span class="swatch-badge" style="color:white;">Alert</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Alert Red (retained)</div>
+        <div class="swatch-hex">#DC2626</div>
+        <div class="swatch-use">Critical alerts — unchanged across modes</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-warn" style="margin-top:24px;">
+    <strong>Covert Mode Note</strong>
+    Covert mode does not use a separate color palette. The device screen dims to minimum brightness and suppresses all LED indicators and audible feedback. On-screen UI remains functional but displays only essential status. See Components → Covert Mode for full behavior spec.
+  </div>
+</section>
+
+<!-- ══════════ 2. CONTRAST ══════════ -->
+<section id="contrast">
+  <div class="section-label">02</div>
+  <h2>Contrast Testing</h2>
+  <div class="callout callout-info">
+    <strong>WCAG 2.1 Thresholds</strong>
+    AAA = 7:1+ &nbsp;|&nbsp; AA = 4.5:1+ (normal text) &nbsp;|&nbsp; AA Large = 3:1+ (18pt+ or 14pt bold) &nbsp;|&nbsp; FAIL = below 3:1. All body text must pass AA minimum. Mission-critical indicators should target AAA.
+  </div>
+
+  <h3 class="subsection">Light Mode Pairings</h3>
+  <table class="contrast-table">
+    <thead>
+      <tr>
+        <th>Foreground</th>
+        <th>Background</th>
+        <th>Preview</th>
+        <th>Ratio</th>
+        <th>Normal Text</th>
+        <th>Large Text</th>
+        <th>Usage</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="swatch-dot" style="background:#000000;"></span> Black</td>
+        <td><span class="swatch-dot" style="background:#FFFFFF;border:1px solid #ddd;"></span> White</td>
+        <td><span class="preview-pair" style="background:#FFFFFF;color:#000000;">Aa</span></td>
+        <td class="ratio">21.0</td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td>Primary text on surfaces</td>
+      </tr>
+      <tr>
+        <td><span class="swatch-dot" style="background:#000000;"></span> Black</td>
+        <td><span class="swatch-dot" style="background:#F0F0F0;border:1px solid #ddd;"></span> Off-White</td>
+        <td><span class="preview-pair" style="background:#F0F0F0;color:#000000;">Aa</span></td>
+        <td class="ratio">18.43</td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td>Text on page background</td>
+      </tr>
+      <tr>
+        <td><span class="swatch-dot" style="background:#000000;"></span> Black</td>
+        <td><span class="swatch-dot" style="background:#F59E0B;"></span> Yellow</td>
+        <td><span class="preview-pair" style="background:#F59E0B;color:#000000;">Aa</span></td>
+        <td class="ratio">9.78</td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td>Station badge, pre-buffer label, warnings</td>
+      </tr>
+      <tr>
+        <td><span class="swatch-dot" style="background:#FFFFFF;border:1px solid #ddd;"></span> White</td>
+        <td><span class="swatch-dot" style="background:#1B42AC;"></span> Blue</td>
+        <td><span class="preview-pair" style="background:#1B42AC;color:#FFFFFF;">Aa</span></td>
+        <td class="ratio">8.67</td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td>Button labels, nav active tab</td>
+      </tr>
+      <tr>
+        <td><span class="swatch-dot" style="background:#FFFFFF;border:1px solid #ddd;"></span> White</td>
+        <td><span class="swatch-dot" style="background:#064E3B;"></span> Green</td>
+        <td><span class="preview-pair" style="background:#064E3B;color:#FFFFFF;">Aa</span></td>
+        <td class="ratio">9.72</td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td>Upload success, safe state labels</td>
+      </tr>
+      <tr>
+        <td><span class="swatch-dot" style="background:#FFFFFF;border:1px solid #ddd;"></span> White</td>
+        <td><span class="swatch-dot" style="background:#7F0000;"></span> Dark Red</td>
+        <td><span class="preview-pair" style="background:#7F0000;color:#FFFFFF;">Aa</span></td>
+        <td class="ratio">11.04</td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td>Emergency alert text/labels</td>
+      </tr>
+      <tr>
+        <td><span class="swatch-dot" style="background:#FFFFFF;border:1px solid #ddd;"></span> White</td>
+        <td><span class="swatch-dot" style="background:#991B1B;"></span> Red</td>
+        <td><span class="preview-pair" style="background:#991B1B;color:#FFFFFF;">Aa</span></td>
+        <td class="ratio">8.31</td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td>Recording indicator text</td>
+      </tr>
+      <tr>
+        <td><span class="swatch-dot" style="background:#FFFFFF;border:1px solid #ddd;"></span> White</td>
+        <td><span class="swatch-dot" style="background:#DC2626;"></span> Alert Red</td>
+        <td><span class="preview-pair" style="background:#DC2626;color:#FFFFFF;">Aa</span></td>
+        <td class="ratio">4.83</td>
+        <td><span class="badge aa">AA</span></td>
+        <td><span class="badge aa">AA</span></td>
+        <td>Critical notification icons on alert background — use bold/large text only</td>
+      </tr>
+      <tr>
+        <td><span class="swatch-dot" style="background:#000000;"></span> Black</td>
+        <td><span class="swatch-dot" style="background:#DC2626;"></span> Alert Red</td>
+        <td><span class="preview-pair" style="background:#DC2626;color:#000000;">Aa</span></td>
+        <td class="ratio">4.35</td>
+        <td><span class="badge aal">AA Large</span></td>
+        <td><span class="badge aa">AA</span></td>
+        <td>⚠ Avoid small text on Alert Red with black — use white instead</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection">Dark Mode Pairings</h3>
+  <table class="contrast-table">
+    <thead>
+      <tr>
+        <th>Foreground</th>
+        <th>Background</th>
+        <th>Preview</th>
+        <th>Ratio</th>
+        <th>Normal Text</th>
+        <th>Large Text</th>
+        <th>Usage</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="swatch-dot" style="background:#FFFFFF;border:1px solid #ddd;"></span> White</td>
+        <td><span class="swatch-dot" style="background:#171D1B;"></span> Dark BG</td>
+        <td><span class="preview-pair" style="background:#171D1B;color:#FFFFFF;">Aa</span></td>
+        <td class="ratio">17.1</td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td>Primary text on dark background</td>
+      </tr>
+      <tr>
+        <td><span class="swatch-dot" style="background:#FFFFFF;border:1px solid #ddd;"></span> White</td>
+        <td><span class="swatch-dot" style="background:#323232;"></span> Dark Surface</td>
+        <td><span class="preview-pair" style="background:#323232;color:#FFFFFF;">Aa</span></td>
+        <td class="ratio">12.82</td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td>Text on elevated surfaces in dark mode</td>
+      </tr>
+      <tr>
+        <td><span class="swatch-dot" style="background:#F0F0F0;border:1px solid #555;"></span> Off-White</td>
+        <td><span class="swatch-dot" style="background:#171D1B;"></span> Dark BG</td>
+        <td><span class="preview-pair" style="background:#171D1B;color:#F0F0F0;">Aa</span></td>
+        <td class="ratio">15.01</td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td>Secondary text in dark mode</td>
+      </tr>
+      <tr>
+        <td><span class="swatch-dot" style="background:#F59E0B;"></span> Yellow</td>
+        <td><span class="swatch-dot" style="background:#171D1B;"></span> Dark BG</td>
+        <td><span class="preview-pair" style="background:#171D1B;color:#F59E0B;">Aa</span></td>
+        <td class="ratio">7.96</td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td><span class="badge aaa">AAA</span></td>
+        <td>Active nav tab, station badge in dark mode</td>
+      </tr>
+      <tr>
+        <td><span class="swatch-dot" style="background:#F59E0B;"></span> Yellow</td>
+        <td><span class="swatch-dot" style="background:#323232;"></span> Dark Surface</td>
+        <td><span class="preview-pair" style="background:#323232;color:#F59E0B;">Aa</span></td>
+        <td class="ratio">5.97</td>
+        <td><span class="badge aa">AA</span></td>
+        <td><span class="badge aa">AA</span></td>
+        <td>Station badge on card surfaces — meets AA</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══════════ 3. TYPOGRAPHY ══════════ -->
+<section id="typography">
+  <div class="section-label">03</div>
+  <h2>Typography</h2>
+
+  <div class="callout callout-info">
+    <strong>Font Families</strong>
+    Primary: Roboto (all UI text) &nbsp;|&nbsp; Display: Roboto Mono Bold (app title only) &nbsp;|&nbsp; System Indicators: Inter Medium (device status bar). All sizes in px at 1× (229 ppi device).
+  </div>
+
+  <h3 class="subsection">Type Scale</h3>
+  <div class="type-scale">
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="role">Display</div>
+        <div class="specs">
+          Roboto Mono · 700<br>
+          Size: 36px<br>
+          Line height: 40px (1.11)<br>
+          Letter spacing: −0.5px<br>
+          Transform: —
+        </div>
+      </div>
+      <div class="type-preview">
+        <span style="font-family:'Roboto Mono',monospace;font-weight:700;font-size:36px;letter-spacing:-0.5px;line-height:40px;">Recording</span>
+      </div>
+      <div class="type-usage">
+        App name / title screens only. Do not use for UI labels.
+      </div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="role">Heading 1</div>
+        <div class="specs">
+          Roboto · 700<br>
+          Size: 24px<br>
+          Line height: 32px (1.33)<br>
+          Letter spacing: −0.25px<br>
+          Transform: —
+        </div>
+      </div>
+      <div class="type-preview">
+        <span style="font-weight:700;font-size:24px;line-height:32px;letter-spacing:-0.25px;">Media Library</span>
+      </div>
+      <div class="type-usage">
+        Screen titles. One per screen. Never in all-caps.
+      </div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="role">Heading 2</div>
+        <div class="specs">
+          Roboto · 700<br>
+          Size: 20px<br>
+          Line height: 28px (1.4)<br>
+          Letter spacing: 0px<br>
+          Transform: —
+        </div>
+      </div>
+      <div class="type-preview">
+        <span style="font-weight:700;font-size:20px;line-height:28px;">Traffic Stop</span>
+      </div>
+      <div class="type-usage">
+        Section headings, incident titles, alert headings.
+      </div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="role">Body / Default</div>
+        <div class="specs">
+          Roboto · 400<br>
+          Size: 14px<br>
+          Line height: 20px (1.43)<br>
+          Letter spacing: 0.25px<br>
+          Transform: —
+        </div>
+      </div>
+      <div class="type-preview">
+        <span style="font-weight:400;font-size:14px;line-height:20px;letter-spacing:0.25px;">Video saved to cloud. Incident ID: BWC-20240304-001</span>
+      </div>
+      <div class="type-usage">
+        Notifications, list item descriptions, metadata values. Max 45 chars per line on 360px screen.
+      </div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="role">Button Label</div>
+        <div class="specs">
+          Roboto · 700<br>
+          Size: 14px<br>
+          Line height: 20px (1.43)<br>
+          Letter spacing: 0.5px<br>
+          Transform: uppercase
+        </div>
+      </div>
+      <div class="type-preview">
+        <span style="font-weight:700;font-size:14px;line-height:20px;letter-spacing:0.5px;text-transform:uppercase;">Start Recording</span>
+      </div>
+      <div class="type-usage">
+        All interactive button text. Always uppercase. Never truncate.
+      </div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="role">Label / UI</div>
+        <div class="specs">
+          Roboto · 700<br>
+          Size: 12px<br>
+          Line height: 16px (1.33)<br>
+          Letter spacing: 0.5px<br>
+          Transform: —
+        </div>
+      </div>
+      <div class="type-preview">
+        <span style="font-weight:700;font-size:12px;line-height:16px;letter-spacing:0.5px;">STATION 1 · TACTICAL</span>
+      </div>
+      <div class="type-usage">
+        Nav tab labels, chip labels, badge text, metadata keys. 48dp minimum touch target.
+      </div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="role">Caption / Timestamp</div>
+        <div class="specs">
+          Roboto · 400<br>
+          Size: 12px<br>
+          Line height: 16px (1.33)<br>
+          Letter spacing: 0.4px<br>
+          Transform: —
+        </div>
+      </div>
+      <div class="type-preview">
+        <span style="font-weight:400;font-size:12px;line-height:16px;letter-spacing:0.4px;">11:43 AM · Mar 4, 2025 · 34.05°N, 118.24°W</span>
+      </div>
+      <div class="type-usage">
+        Timestamps, geo-tags, secondary metadata. Must not be the only source of critical info.
+      </div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="role">Overline / Status</div>
+        <div class="specs">
+          Roboto · 500<br>
+          Size: 10px<br>
+          Line height: 16px (1.6)<br>
+          Letter spacing: 1.5px<br>
+          Transform: uppercase
+        </div>
+      </div>
+      <div class="type-preview">
+        <span style="font-weight:500;font-size:10px;line-height:16px;letter-spacing:1.5px;text-transform:uppercase;">Recording Active</span>
+      </div>
+      <div class="type-usage">
+        Device status labels, section overlines, category labels. Never for body copy.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout callout-warn" style="margin-top:24px;">
+    <strong>Minimum Readable Size — Mission Critical Context</strong>
+    Officers view this device while moving, in variable light, often wearing gloves. Never render body copy below 12px. Status indicators and time stamps must be 12px minimum. Avoid grey text below #666 on white backgrounds.
+  </div>
+</section>
+
+<!-- ══════════ 4. GRID ══════════ -->
+<section id="grid">
+  <div class="section-label">04</div>
+  <h2>Grid &amp; Layout</h2>
+
+  <div class="grid-demo">
+    <div>
+      <div class="device-frame">
+        <div class="device-screen">
+          <div class="device-statusbar">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="device-content">
+            <!-- 4 column markers at 16px margin, 8px gutter, 4 cols = (360-32-24)/4 = 76px each -->
+            <div class="col-line" style="left:calc(16/180*100%)"></div>
+            <div class="col-line" style="left:calc(60/180*100%)"></div>
+            <div class="col-line" style="left:calc(104/180*100%)"></div>
+            <div class="col-line" style="left:calc(148/180*100%)"></div>
+            <div style="position:absolute;top:8px;left:8px;right:8px;background:rgba(27,66,172,0.08);height:28px;border-radius:4px;"></div>
+            <div style="position:absolute;top:44px;left:8px;right:8px;background:rgba(27,66,172,0.06);height:16px;border-radius:2px;"></div>
+            <div style="position:absolute;top:68px;left:8px;right:50%;background:rgba(27,66,172,0.06);height:16px;border-radius:2px;margin-right:4px;"></div>
+          </div>
+          <div class="device-bottomnav">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:8px;font-size:10px;color:#888;">360×640 px · 229 ppi</div>
+    </div>
+
+    <div class="grid-specs">
+      <div class="spec-list">
+        <div class="spec-row">
+          <div class="spec-label">Canvas Size</div>
+          <div class="spec-value">360 × 640 px<small>3.2" diagonal · 229 ppi</small></div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Columns</div>
+          <div class="spec-value">4 columns<small>Gutter: 8px · Margin: 16px · Column width: 76px</small></div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Baseline Grid</div>
+          <div class="spec-value">8px<small>All vertical spacing in 8px increments</small></div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Status Bar</div>
+          <div class="spec-value">24px height<small>Top safe area — always visible, never obscured</small></div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Bottom Nav</div>
+          <div class="spec-value">56px height<small>Always visible except full-screen video playback</small></div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Content Area</div>
+          <div class="spec-value">360 × 560 px<small>Canvas minus status bar (24) and nav bar (56)</small></div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Touch Target Min</div>
+          <div class="spec-value">48 × 48 dp<small>Glove-safe requirement — applies to all interactive elements</small></div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Touch Target Rec</div>
+          <div class="spec-value">56 × 56 dp<small>For primary actions (Record, Emergency, RT Broadcast)</small></div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">FAB Position</div>
+          <div class="spec-value">Bottom-right · 16px margin<small>Persists during scroll. Hidden in recording full-screen mode.</small></div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Card Padding</div>
+          <div class="spec-value">16px horizontal · 12px vertical</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Screen Padding</div>
+          <div class="spec-value">16px left/right · 16px top (below status bar)</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Corner Radius</div>
+          <div class="spec-value">Cards: 12px · Chips/Badges: 100px · Buttons: 8px</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 5. ICONS ══════════ -->
+<section id="icons">
+  <div class="section-label">05</div>
+  <h2>Iconography</h2>
+
+  <div class="callout callout-warn">
+    <strong>Android Icon Standard</strong>
+    Use Material Symbols (Google) — outlined style by default, filled for active/selected states. Do NOT use iOS SF Symbols. All icons must have a text label in context (icon alone is not sufficient for this use case). Minimum icon size: 24×24px. Tap target: 48×48dp minimum.
+  </div>
+
+  <h3 class="subsection">Navigation Icons</h3>
+  <div class="icon-grid">
+    <div class="icon-card">
+      <div class="icon-symbol">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="icon-label">Home</div>
+      <div class="icon-name">home / home_filled</div>
+      <div class="icon-use">Nav tab 1 — default view, device status</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-symbol">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3l-4 4-4-4"/></svg>
+      </div>
+      <div class="icon-label">Media</div>
+      <div class="icon-name">perm_media / perm_media_filled</div>
+      <div class="icon-use">Nav tab 2 — video, photo, audio library</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-symbol">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+      </div>
+      <div class="icon-label">Alerts</div>
+      <div class="icon-name">notifications / notifications_active</div>
+      <div class="icon-use">Nav tab 3 — system notifications</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-symbol">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+      </div>
+      <div class="icon-label">Settings</div>
+      <div class="icon-name">settings</div>
+      <div class="icon-use">Settings entry point — via overflow menu</div>
+    </div>
+  </div>
+
+  <h3 class="subsection">Recording &amp; Capture</h3>
+  <div class="icon-grid">
+    <div class="icon-card">
+      <div class="icon-symbol" style="color:#991B1B;">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>
+      </div>
+      <div class="icon-label">Record</div>
+      <div class="icon-name">fiber_manual_record</div>
+      <div class="icon-use">Video recording — red fill when active</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-symbol">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      </div>
+      <div class="icon-label">Pause</div>
+      <div class="icon-name">pause</div>
+      <div class="icon-use">Pause recording or playback</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-symbol">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+      <div class="icon-label">Play</div>
+      <div class="icon-name">play_arrow</div>
+      <div class="icon-use">Resume or play media. Toggle with Pause — not separate elements.</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-symbol">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+      </div>
+      <div class="icon-label">Video</div>
+      <div class="icon-name">videocam</div>
+      <div class="icon-use">Video file type indicator in media library</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-symbol">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </div>
+      <div class="icon-label">Photo</div>
+      <div class="icon-name">photo_camera</div>
+      <div class="icon-use">Photo file type indicator. Use camera_alt for capture action.</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-symbol">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>
+      </div>
+      <div class="icon-label">Audio / Mic</div>
+      <div class="icon-name">mic / mic_none</div>
+      <div class="icon-use">Audio recording, voice notes, speech-to-text</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-symbol" style="color:#1B42AC;">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6l11 6L23 6"/><path d="M1 6v12a2 2 0 002 2h18a2 2 0 002-2V6"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+      </div>
+      <div class="icon-label">RT Broadcast</div>
+      <div class="icon-name">broadcast_on_home (Material)</div>
+      <div class="icon-use">Real-time broadcasting — blue idle, red streaming</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-symbol">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+      </div>
+      <div class="icon-label">Upload</div>
+      <div class="icon-name">upload / cloud_upload</div>
+      <div class="icon-use">File upload to cloud. Minimum 32×32px — do not render at &lt;24px.</div>
+    </div>
+  </div>
+
+  <h3 class="subsection">System Indicators</h3>
+  <div class="icon-grid">
+    <div class="icon-card">
+      <div class="icon-symbol">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+      </div>
+      <div class="icon-label">WiFi</div>
+      <div class="icon-name">wifi / wifi_1_bar / wifi_2_bar / signal_wifi_4_bar</div>
+      <div class="icon-use">Network signal strength — 4 states</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-symbol">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="16" height="11" rx="2"/><path d="M22 11v3"/></svg>
+      </div>
+      <div class="icon-label">Battery</div>
+      <div class="icon-name">battery_full / battery_low / battery_alert</div>
+      <div class="icon-use">Device battery — show level % alongside icon when &lt;20%</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-symbol">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0119 12.55M5 12.55a10.94 10.94 0 015.17-2.39M10.71 5.05A16 16 0 0122.56 9M1.42 9a15.91 15.91 0 014.7-2.88M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>
+      </div>
+      <div class="icon-label">No Signal</div>
+      <div class="icon-name">signal_wifi_off</div>
+      <div class="icon-use">No network connection — display with warning color</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-symbol" style="color:#064E3B;">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="icon-label">Uploaded</div>
+      <div class="icon-name">check_circle</div>
+      <div class="icon-use">Upload complete — green. Minimum 32px in media list context.</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-symbol" style="color:#F59E0B;">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="icon-label">Warning</div>
+      <div class="icon-name">warning / warning_amber</div>
+      <div class="icon-use">Non-critical alerts — always paired with text label</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-symbol" style="color:#7F0000;">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+      </div>
+      <div class="icon-label">Critical Alert</div>
+      <div class="icon-name">error / report</div>
+      <div class="icon-use">Critical system alerts — dark red, always with text</div>
+    </div>
+    <div class="icon-card">
+      <div class="icon-symbol">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+      </div>
+      <div class="icon-label">More (Android)</div>
+      <div class="icon-name">more_vert (kebab)</div>
+      <div class="icon-use">Overflow menu — vertical 3-dot. Do NOT use iOS-style "more" or hamburger for this context.</div>
+    </div>
+    <div class="icon-card warn">
+      <div class="icon-symbol">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      </div>
+      <div class="icon-label">GPS</div>
+      <div class="icon-name">gps_fixed / location_on</div>
+      <div class="icon-use">Geotag active — shown in metadata panel. Animate when acquiring fix.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 6. COMPONENTS ══════════ -->
+<section id="components">
+  <div class="section-label">06</div>
+  <h2>Components</h2>
+
+  <!-- Bottom Nav -->
+  <div class="component-block">
+    <div class="component-header">
+      <div>
+        <h4>Bottom Navigation Bar</h4>
+        <div class="desc">3 tabs: Home · Media · Alerts — always visible</div>
+      </div>
+    </div>
+    <div class="component-body">
+      <div class="states-row" style="flex-direction:column;align-items:flex-start;gap:16px;">
+        <div>
+          <div class="state-label" style="margin-bottom:8px;">Tab States</div>
+          <div class="bottom-nav">
+            <div class="nav-tab selected">
+              <div class="tab-icon">🏠</div>
+              <div class="tab-label">Home</div>
+            </div>
+            <div class="nav-tab">
+              <div class="tab-icon">🎞</div>
+              <div class="tab-label">Media</div>
+            </div>
+            <div class="nav-tab">
+              <div class="tab-icon">🔔</div>
+              <div class="tab-label">Alerts</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <table class="interaction-table" style="margin-top:20px;">
+        <thead><tr><th>State</th><th>Icon Style</th><th>Label Color</th><th>Indicator</th><th>Behavior</th></tr></thead>
+        <tbody>
+          <tr><td>Unselected</td><td>Outlined</td><td>#888 (secondary)</td><td>None</td><td>Tap navigates to section</td></tr>
+          <tr><td>Selected</td><td>Filled</td><td>#1B42AC (light) / #F59E0B (dark)</td><td>3px top bar in tab color</td><td>Tap has no action (already active)</td></tr>
+          <tr><td>With badge</td><td>Outlined</td><td>#888</td><td>Red dot (unread count ≤9, "9+" if more)</td><td>Badge clears on tab activation</td></tr>
+          <tr><td>Disabled</td><td>Outlined</td><td>#ccc</td><td>None</td><td>No interaction — shown during recording full-screen</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="component-block">
+    <div class="component-header">
+      <div>
+        <h4>Buttons</h4>
+        <div class="desc">Min height 48px · Min width 120px · Glove-safe targets</div>
+      </div>
+    </div>
+    <div class="component-body">
+      <div class="states-row">
+        <div class="state-item">
+          <button class="btn btn-primary">Start Recording</button>
+          <div class="state-label">Enabled</div>
+          <div class="state-annotation">Blue fill · White text</div>
+        </div>
+        <div class="state-item">
+          <button class="btn btn-pressed">Start Recording</button>
+          <div class="state-label">Pressed</div>
+          <div class="state-annotation">Darken 15% · No animation delay</div>
+        </div>
+        <div class="state-item">
+          <button class="btn btn-disabled">Start Recording</button>
+          <div class="state-label">Disabled</div>
+          <div class="state-annotation">#D5D5D5 bg · #9E9E9E text · No interaction</div>
+        </div>
+        <div class="state-item">
+          <button class="btn btn-secondary">Cancel</button>
+          <div class="state-label">Secondary</div>
+          <div class="state-annotation">Outlined · Blue border + text</div>
+        </div>
+        <div class="state-item">
+          <button class="btn btn-danger">Delete</button>
+          <div class="state-label">Destructive</div>
+          <div class="state-annotation">Dark Red fill · Always requires confirmation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAB -->
+  <div class="component-block">
+    <div class="component-header">
+      <div>
+        <h4>Floating Action Button (FAB)</h4>
+        <div class="desc">56×56dp · Bottom-right · 16px margin · Persists on scroll</div>
+      </div>
+    </div>
+    <div class="component-body">
+      <div class="states-row">
+        <div class="state-item">
+          <div class="fab fab-primary">📷</div>
+          <div class="state-label">Default</div>
+          <div class="state-annotation">Blue · Capture / primary action</div>
+        </div>
+        <div class="state-item">
+          <div class="fab fab-record">⏺</div>
+          <div class="state-label">Recording Active</div>
+          <div class="state-annotation">Red · Tap to stop recording</div>
+        </div>
+        <div class="state-item">
+          <div class="fab fab-active" style="box-shadow:0 0 0 4px rgba(27,66,172,0.3);">📷</div>
+          <div class="state-label">Focused</div>
+          <div class="state-annotation">Blue ring · accessibility focus</div>
+        </div>
+        <div class="state-item">
+          <div class="fab fab-disabled">📷</div>
+          <div class="state-label">Disabled</div>
+          <div class="state-annotation">Grey · No elevation · Not shown during full-screen video</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recording Indicator -->
+  <div class="component-block">
+    <div class="component-header">
+      <div>
+        <h4>Recording Indicator</h4>
+        <div class="desc">Required by law in most jurisdictions · Must be visible at arm's length</div>
+      </div>
+    </div>
+    <div class="component-body">
+      <div class="states-row" style="flex-direction:column;align-items:flex-start;gap:16px;">
+        <div class="state-item" style="flex-direction:row;gap:16px;align-items:center;">
+          <div class="rec-indicator rec-off"><div class="rec-dot"></div>Standby</div>
+          <div class="state-annotation" style="text-align:left;max-width:200px;">Camera on, not recording. Do NOT show "Standby for recording" — ambiguous in mission-critical context.</div>
+        </div>
+        <div class="state-item" style="flex-direction:row;gap:16px;align-items:center;">
+          <div class="rec-indicator rec-prebuf"><div class="rec-dot"></div>Pre-Buffer</div>
+          <div class="state-annotation" style="text-align:left;max-width:200px;">30–120s pre-buffer active. Yellow = saving but not yet triggered.</div>
+        </div>
+        <div class="state-item" style="flex-direction:row;gap:16px;align-items:center;">
+          <div class="rec-indicator rec-active"><div class="rec-dot"></div>Recording</div>
+          <div class="state-annotation" style="text-align:left;max-width:200px;">Actively recording. Red dot blinks at 1s interval. LED indicator on device also active — unless covert mode enabled.</div>
+        </div>
+        <div class="state-item" style="flex-direction:row;gap:16px;align-items:center;">
+          <div class="rec-indicator rec-paused"><div class="rec-dot"></div>Paused</div>
+          <div class="state-annotation" style="text-align:left;max-width:200px;">Recording paused — file remains open. Blue = attention but not active.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Bar -->
+  <div class="component-block">
+    <div class="component-header">
+      <div>
+        <h4>Device Status Bar</h4>
+        <div class="desc">24px · Always top of screen · Shows only active/critical indicators</div>
+      </div>
+    </div>
+    <div class="component-body">
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:380px;">
+        <div>
+          <div class="state-label" style="margin-bottom:6px;">Normal</div>
+          <div class="status-bar sb-normal">
+            <div class="status-left">
+              <span class="station-badge">CH 1 · TAC</span>
+              <span style="font-size:10px;">11:43</span>
+            </div>
+            <div class="status-right" style="font-size:10px;gap:8px;">
+              <span>📶</span><span>📶</span><span>🔋 87%</span>
+            </div>
+          </div>
+          <div class="state-annotation" style="text-align:left;margin-top:4px;max-width:100%;">Station channel always visible (new per feedback). Time always visible. Icons only when relevant.</div>
+        </div>
+        <div>
+          <div class="state-label" style="margin-bottom:6px;">Warning (Low Battery / Weak Signal)</div>
+          <div class="status-bar sb-warning">
+            <div class="status-left">
+              <span class="station-badge">CH 1 · TAC</span>
+              <span style="font-size:10px;">11:43</span>
+            </div>
+            <div class="status-right" style="font-size:10px;gap:8px;">
+              <span>⚠ Signal</span><span>🔋 12%</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="state-label" style="margin-bottom:6px;">Critical (Emergency Active)</div>
+          <div class="status-bar sb-critical">
+            <div class="status-left">
+              <span class="station-badge" style="background:white;color:#7F0000;">⚠ EMERGENCY</span>
+            </div>
+            <div class="status-right" style="font-size:10px;">
+              <span>11:43</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Emergency Alert -->
+  <div class="component-block">
+    <div class="component-header">
+      <div>
+        <h4>Emergency Alert</h4>
+        <div class="desc">Interrupts all screens as overlay · No animation delay · Requires explicit acknowledgement</div>
+      </div>
+    </div>
+    <div class="component-body">
+      <div class="states-row" style="flex-direction:column;align-items:flex-start;gap:24px;">
+        <div>
+          <div class="state-label" style="margin-bottom:8px;">Triggered State</div>
+          <div class="emergency-card">
+            <div class="ec-header">
+              <div class="ec-icon">🚨</div>
+              <div>
+                <div class="ec-title">Emergency Alert</div>
+                <div class="ec-subtitle">Contacting EMS · Dispatching backup</div>
+              </div>
+            </div>
+            <div class="ec-meta">
+              Officer: Badge #1042<br>
+              Location: 34.05°N, 118.24°W<br>
+              Time: 11:43 AM · Mar 4, 2025<br>
+              Recording: Active
+            </div>
+            <div class="ec-actions">
+              <div class="ec-btn ec-btn-ack">Acknowledge</div>
+              <div class="ec-btn ec-btn-dis">Dismiss</div>
+            </div>
+          </div>
+        </div>
+        <table class="interaction-table" style="max-width:600px;">
+          <thead><tr><th>State</th><th>Trigger</th><th>Behavior</th><th>Dismissal</th></tr></thead>
+          <tbody>
+            <tr><td>Triggered</td><td>Emergency button press</td><td>Full-screen red overlay, max brightness, audible alert (unless covert)</td><td>Explicit "Acknowledge" tap required</td></tr>
+            <tr><td>Acknowledged</td><td>Acknowledge tap</td><td>Alert minimized to status bar badge, recording continues</td><td>Auto-dismisses after EMS confirmation</td></tr>
+            <tr><td>Dismissed</td><td>Dismiss tap</td><td>Returns to previous screen, alert logged, recording continues</td><td>Cannot re-dismiss</td></tr>
+            <tr><td>Covert + Emergency</td><td>Emergency button</td><td>Silent alert to dispatch — no audible/visual on device. Status bar shows subtle indicator.</td><td>Same acknowledge flow, screen-dimmed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications -->
+  <div class="component-block">
+    <div class="component-header">
+      <div>
+        <h4>Notification Items — Criticality System</h4>
+        <div class="desc">Color + icon + label = three-channel criticality signal</div>
+      </div>
+    </div>
+    <div class="component-body">
+      <div style="display:flex;flex-direction:column;gap:4px;max-width:380px;">
+        <div class="notif-item notif-info">
+          <div class="notif-icon">📡</div>
+          <div class="notif-body">
+            <div class="notif-title"><span class="criticality-dot crit-info"></span>Real-Time Broadcasting Begun</div>
+            <div class="notif-desc">Live feed now transmitting to dispatch</div>
+            <div class="notif-time">11:41 AM</div>
+          </div>
+        </div>
+        <div class="notif-item notif-success">
+          <div class="notif-icon">☁</div>
+          <div class="notif-body">
+            <div class="notif-title"><span class="criticality-dot crit-success"></span>Video Saved to Cloud</div>
+            <div class="notif-desc">Traffic Stop · BWC-20240304-001 · 10:03</div>
+            <div class="notif-time">11:38 AM</div>
+          </div>
+        </div>
+        <div class="notif-item notif-warning">
+          <div class="notif-icon">⚠</div>
+          <div class="notif-body">
+            <div class="notif-title"><span class="criticality-dot crit-warning"></span>Storage 80% Full</div>
+            <div class="notif-desc">Upload pending videos to free space</div>
+            <div class="notif-time">11:20 AM</div>
+          </div>
+        </div>
+        <div class="notif-item notif-critical">
+          <div class="notif-icon">🚨</div>
+          <div class="notif-body">
+            <div class="notif-title"><span class="criticality-dot crit-critical"></span>Emergency Alert Active</div>
+            <div class="notif-desc">Officer #1042 · EMS dispatched</div>
+            <div class="notif-time">Now</div>
+          </div>
+        </div>
+      </div>
+      <table class="interaction-table" style="margin-top:16px;">
+        <thead><tr><th>Level</th><th>Color</th><th>Icon</th><th>Use Case</th></tr></thead>
+        <tbody>
+          <tr><td>Info</td><td>Blue #1B42AC</td><td>info / broadcast</td><td>Status updates, RT broadcast started, uploads complete</td></tr>
+          <tr><td>Success</td><td>Green #064E3B</td><td>check_circle</td><td>File saved, upload confirmed, sync complete</td></tr>
+          <tr><td>Warning</td><td>Yellow #F59E0B</td><td>warning_amber</td><td>Low storage, weak signal, battery warning</td></tr>
+          <tr><td>Critical</td><td>Dark Red #7F0000</td><td>error / report</td><td>Emergency active, recording failed, device error</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- RT Broadcast -->
+  <div class="component-block">
+    <div class="component-header">
+      <div>
+        <h4>RT Broadcast Button</h4>
+        <div class="desc">Grad requirement · Live feed transmission control</div>
+      </div>
+    </div>
+    <div class="component-body">
+      <div class="states-row">
+        <div class="state-item">
+          <button class="rt-btn rt-idle">📡 Start Broadcast</button>
+          <div class="state-label">Idle</div>
+          <div class="state-annotation">Blue · Ready to transmit</div>
+        </div>
+        <div class="state-item">
+          <button class="rt-btn rt-streaming"><div class="rt-dot"></div> Live · Stop</button>
+          <div class="state-label">Streaming</div>
+          <div class="state-annotation">Red · Blinking dot · Tap to stop</div>
+        </div>
+        <div class="state-item">
+          <button class="rt-btn rt-error">⚠ No Connection</button>
+          <div class="state-label">Error</div>
+          <div class="state-annotation">Outlined red · Connection lost · Tap to retry</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Covert Mode -->
+  <div class="component-block">
+    <div class="component-header">
+      <div>
+        <h4>Covert Mode</h4>
+        <div class="desc">Suppresses all visual + audible indicators · Fully defined across all screens</div>
+      </div>
+    </div>
+    <div class="component-body">
+      <div class="states-row" style="flex-direction:column;align-items:flex-start;gap:16px;">
+        <div style="display:flex;gap:16px;align-items:center;">
+          <div class="covert-bar covert-off">
+            <span>Covert Mode</span>
+            <div class="covert-toggle toggle-off"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="state-annotation" style="text-align:left;max-width:220px;">Off — normal operation. All indicators active.</div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:center;">
+          <div class="covert-bar covert-on">
+            <span class="covert-label">Covert Mode</span>
+            <div class="covert-toggle toggle-on"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="state-annotation" style="text-align:left;max-width:220px;">On — all suppressed. Setting is in Settings menu only, requires 2-tap confirmation.</div>
+        </div>
+      </div>
+      <table class="interaction-table" style="margin-top:20px;">
+        <thead><tr><th>Behavior</th><th>Normal Mode</th><th>Covert Mode</th></tr></thead>
+        <tbody>
+          <tr><td>Screen brightness</td><td>User-defined</td><td>Minimum (near-zero)</td></tr>
+          <tr><td>Recording LED</td><td>Blinking red</td><td>Off</td></tr>
+          <tr><td>Recording indicator</td><td>Visible pill component</td><td>Hidden — recording continues silently</td></tr>
+          <tr><td>Audible feedback</td><td>Beeps on record start/stop</td><td>Muted entirely</td></tr>
+          <tr><td>Emergency alert</td><td>Full-screen overlay + audio</td><td>Silent dispatch — no on-device visual</td></tr>
+          <tr><td>RT broadcast indicator</td><td>Blinking dot on screen</td><td>No indicator — status in settings only</td></tr>
+          <tr><td>Notification banner</td><td>Shown</td><td>Suppressed — queued for later</td></tr>
+          <tr><td>Status bar</td><td>Full detail</td><td>Minimal time only — no icons</td></tr>
+          <tr><td>Home screen</td><td>Full UI</td><td>Darkened — touch to activate, PIN required to exit covert mode</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Tags -->
+  <div class="component-block">
+    <div class="component-header">
+      <div>
+        <h4>Pre-Defined Tags</h4>
+        <div class="desc">Applied to video, photo, and audio — required for media tagging</div>
+      </div>
+    </div>
+    <div class="component-body">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+        <span class="tag-chip tag-default">Traffic Stop</span>
+        <span class="tag-chip tag-active">Robbery</span>
+        <span class="tag-chip tag-default">DUI</span>
+        <span class="tag-chip tag-default">Foot Pursuit</span>
+        <span class="tag-chip tag-default">Tactical</span>
+        <span class="tag-chip tag-default">Accident</span>
+        <span class="tag-chip tag-default">Welfare Check</span>
+        <span class="tag-chip tag-active">Emergency</span>
+        <span class="tag-chip tag-disabled">Custom…</span>
+      </div>
+      <table class="interaction-table">
+        <thead><tr><th>State</th><th>Appearance</th><th>Behavior</th></tr></thead>
+        <tbody>
+          <tr><td>Default</td><td>Blue outline + blue text on white</td><td>Tap to select</td></tr>
+          <tr><td>Active/Selected</td><td>Blue fill + white text</td><td>Tap to deselect. Multiple tags can be active simultaneously.</td></tr>
+          <tr><td>Disabled</td><td>Grey outline + grey text</td><td>Not interactive — used for locked/unavailable tags</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Programmable Buttons -->
+  <div class="component-block">
+    <div class="component-header">
+      <div>
+        <h4>Programmable Physical Buttons</h4>
+        <div class="desc">2 buttons · Each maps to one action · Configurable in Settings · Single press = immediate action</div>
+      </div>
+    </div>
+    <div class="component-body">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <div class="prog-btn-card">
+          <div class="prog-btn-label">Button 1</div>
+          <div class="prog-btn-action">📷 Take Photo</div>
+          <div class="prog-btn-desc">Single press captures photo immediately — no confirmation screen required.</div>
+          <div class="prog-btn-actions">
+            <button class="btn btn-secondary btn-sm">Change Action</button>
+          </div>
+        </div>
+        <div class="prog-btn-card">
+          <div class="prog-btn-label">Button 2</div>
+          <div class="prog-btn-action">📡 RT Broadcast</div>
+          <div class="prog-btn-desc">Single press starts/stops RT broadcast. LED indicator shows current state. Also shows live recording status.</div>
+          <div class="prog-btn-actions">
+            <button class="btn btn-secondary btn-sm">Change Action</button>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-info" style="margin-top:16px;">
+        <strong>Design Rule</strong>
+        Physical button must complete its assigned action in a single press — no second screen or confirmation step. Available actions: Take Photo, Start/Stop Video, Start/Stop RT Broadcast, Toggle Voice Note, Emergency Alert. Changing the mapping requires Settings access only (not accidental).
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio Transcription -->
+  <div class="component-block">
+    <div class="component-header">
+      <div>
+        <h4>Audio Transcription (Speech-to-Text)</h4>
+        <div class="desc">New — natural fit per feedback · Auto-transcribes voice notes and audio recordings</div>
+      </div>
+    </div>
+    <div class="component-body">
+      <div style="background:#F0F0F0;border-radius:8px;padding:16px;max-width:320px;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#888;margin-bottom:8px;">Audio Note · 2:34</div>
+        <div style="background:white;border-radius:8px;padding:12px;margin-bottom:8px;">
+          <div style="font-size:12px;line-height:1.6;color:#333;">"Subject was located at the northeast corner of 5th and Main. Vehicle plate November-Tango-7-7-4..."</div>
+          <div style="font-size:10px;color:#aaa;margin-top:6px;">Auto-transcribed · Tap to edit</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <span class="tag-chip tag-active" style="font-size:10px;">Traffic Stop</span>
+          <span class="tag-chip tag-default" style="font-size:10px;">Add tag</span>
+        </div>
+      </div>
+      <table class="interaction-table" style="margin-top:16px;max-width:600px;">
+        <thead><tr><th>Feature</th><th>Behavior</th></tr></thead>
+        <tbody>
+          <tr><td>Auto-transcription</td><td>Runs on-device after recording stops. No network required for transcription.</td></tr>
+          <tr><td>Confidence indicator</td><td>Low-confidence words underlined — tap to correct via keyboard</td></tr>
+          <tr><td>Tagging</td><td>Pre-defined tags apply to audio file and transcript simultaneously</td></tr>
+          <tr><td>Metadata</td><td>Transcript stored with timestamp, GPS, officer ID — same as video metadata</td></tr>
+          <tr><td>Search</td><td>Transcript text is searchable in Media Library</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════ 7. DARK MODE ══════════ -->
+<section id="dark">
+  <div class="section-label">07</div>
+  <h2>Dark Mode</h2>
+
+  <div class="callout callout-info">
+    <strong>Why Dark Mode Matters Here</strong>
+    Officers operate at night. A white-dominant UI destroys night vision adaptation and exposes officer position. Dark mode is a safety requirement, not a preference. Emergency and recording colors are unchanged across modes for recognition consistency.
+  </div>
+
+  <div class="dark-preview">
+    <div style="margin-bottom:24px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#555;margin-bottom:12px;">Dark Mode Status Bar</div>
+      <div class="status-bar" style="background:#0D1210;max-width:360px;">
+        <div class="status-left">
+          <span class="station-badge">CH 1 · TAC</span>
+          <span style="font-size:10px;">11:43</span>
+        </div>
+        <div class="status-right" style="font-size:10px;gap:8px;">
+          <span style="color:#888;">📶 📶</span><span style="color:#F59E0B;">🔋 12%</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:24px;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#555;margin-bottom:12px;">Dark Mode Nav Bar</div>
+        <div class="bottom-nav" style="background:#323232;border-color:#444;">
+          <div class="nav-tab selected" style="color:#F59E0B;">
+            <div class="tab-icon">🏠</div>
+            <div class="tab-label" style="color:#F59E0B;">Home</div>
+          </div>
+          <div class="nav-tab" style="color:#888;">
+            <div class="tab-icon">🎞</div>
+            <div class="tab-label" style="color:#666;">Media</div>
+          </div>
+          <div class="nav-tab" style="color:#888;">
+            <div class="tab-icon">🔔</div>
+            <div class="tab-label" style="color:#666;">Alerts</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#555;margin-bottom:12px;">Dark Mode Recording</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="rec-indicator rec-off" style="background:#2A2A2A;color:#666;">
+            <div class="rec-dot" style="background:#444;"></div>Standby
+          </div>
+          <div class="rec-indicator rec-active"><div class="rec-dot"></div>Recording</div>
+          <div class="rec-indicator rec-prebuf"><div class="rec-dot"></div>Pre-Buffer</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#555;margin-bottom:12px;">Dark Mode Type</div>
+      <div style="max-width:320px;background:#323232;border-radius:8px;padding:16px;">
+        <div style="font-size:24px;font-weight:700;color:#FFFFFF;margin-bottom:4px;">Media Library</div>
+        <div style="font-size:12px;font-weight:700;color:#F59E0B;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;">Videos · Photos · Audio</div>
+        <div style="font-size:14px;color:#F0F0F0;line-height:1.5;">Traffic Stop · BWC-20240304-001</div>
+        <div style="font-size:12px;color:#888;margin-top:4px;">11:43 AM · 10:03 · 34.05°N</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="subsection">Dark Mode Token Mapping</h3>
+  <table class="contrast-table">
+    <thead>
+      <tr><th>Token</th><th>Light Mode</th><th>Dark Mode</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>background</td><td>#FFFFFF</td><td>#171D1B</td><td></td></tr>
+      <tr><td>surface</td><td>#F0F0F0</td><td>#323232</td><td></td></tr>
+      <tr><td>surface-elevated</td><td>#FFFFFF</td><td>#3A3A3A</td><td>Cards, modals</td></tr>
+      <tr><td>on-background</td><td>#000000</td><td>#FFFFFF</td><td>Primary text</td></tr>
+      <tr><td>on-surface</td><td>#000000</td><td>#F0F0F0</td><td>Secondary text</td></tr>
+      <tr><td>on-surface-variant</td><td>#666666</td><td>#888888</td><td>Captions, metadata</td></tr>
+      <tr><td>primary</td><td>#1B42AC</td><td>#F59E0B</td><td>Nav active, primary accent</td></tr>
+      <tr><td>on-primary</td><td>#FFFFFF</td><td>#000000</td><td></td></tr>
+      <tr><td>error</td><td>#DC2626</td><td>#DC2626</td><td>Unchanged — recognition</td></tr>
+      <tr><td>emergency</td><td>#7F0000</td><td>#7F0000</td><td>Unchanged — recognition</td></tr>
+      <tr><td>recording</td><td>#991B1B</td><td>#991B1B</td><td>Unchanged — recognition</td></tr>
+      <tr><td>border</td><td>#D9D3D3</td><td>#444444</td><td></td></tr>
+      <tr><td>status-bar</td><td>#000000</td><td>#0D1210</td><td></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══════════ 8. INTERACTIONS ══════════ -->
+<section id="interactions">
+  <div class="section-label">08</div>
+  <h2>Interaction Specifications</h2>
+
+  <table class="interaction-table">
+    <thead>
+      <tr><th>Screen / Element</th><th>Gesture</th><th>From</th><th>To</th><th>Transition</th><th>Timing</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bottom Nav — Home</td>
+        <td><span class="tag-gesture">Tap</span></td>
+        <td>Any tab</td>
+        <td>Home Screen</td>
+        <td>Fade</td>
+        <td>150ms ease-out</td>
+        <td>Tab icon switches to filled</td>
+      </tr>
+      <tr>
+        <td>Bottom Nav — Media</td>
+        <td><span class="tag-gesture">Tap</span></td>
+        <td>Any tab</td>
+        <td>Media Library</td>
+        <td>Fade</td>
+        <td>150ms ease-out</td>
+        <td>Opens last viewed media type (video/photo/audio)</td>
+      </tr>
+      <tr>
+        <td>Bottom Nav — Alerts</td>
+        <td><span class="tag-gesture">Tap</span></td>
+        <td>Any tab</td>
+        <td>Notifications</td>
+        <td>Fade</td>
+        <td>150ms ease-out</td>
+        <td>Clears unread badge</td>
+      </tr>
+      <tr>
+        <td>Video Slider (physical)</td>
+        <td><span class="tag-gesture">Slide</span></td>
+        <td>Home / Lock</td>
+        <td>Recording Active</td>
+        <td>None (immediate)</td>
+        <td>0ms</td>
+        <td>Audible beep + LED unless covert. Recording begins before screen updates.</td>
+      </tr>
+      <tr>
+        <td>FAB — Capture</td>
+        <td><span class="tag-gesture">Tap</span></td>
+        <td>Home / Media</td>
+        <td>Same screen</td>
+        <td>None</td>
+        <td>0ms</td>
+        <td>Captures photo immediately. Thumbnail preview appears bottom-right for 2s.</td>
+      </tr>
+      <tr>
+        <td>Emergency Button (physical)</td>
+        <td><span class="tag-gesture">Press</span></td>
+        <td>Any screen</td>
+        <td>Emergency Overlay</td>
+        <td>None (immediate overlay)</td>
+        <td>0ms</td>
+        <td>Interrupts everything. Recording auto-starts if not already active.</td>
+      </tr>
+      <tr>
+        <td>Media List Item</td>
+        <td><span class="tag-gesture">Tap</span></td>
+        <td>Media Library</td>
+        <td>Single Item View</td>
+        <td>Slide up</td>
+        <td>200ms ease-out</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Media List Item — Select</td>
+        <td><span class="tag-gesture">Long Press</span></td>
+        <td>Media Library</td>
+        <td>Multi-select mode</td>
+        <td>None</td>
+        <td>400ms hold</td>
+        <td>Checkboxes appear. Selection bar replaces top bar.</td>
+      </tr>
+      <tr>
+        <td>Delete Media</td>
+        <td><span class="tag-gesture">Tap</span> Delete btn</td>
+        <td>Single Item / Multi-select</td>
+        <td>Confirmation Modal</td>
+        <td>Slide up</td>
+        <td>200ms</td>
+        <td>Must confirm — cannot be accidental. Destructive red button in modal.</td>
+      </tr>
+      <tr>
+        <td>Video Playback — Play/Pause</td>
+        <td><span class="tag-gesture">Tap</span> toggle</td>
+        <td>Video Player</td>
+        <td>Same screen</td>
+        <td>None</td>
+        <td>0ms</td>
+        <td>Single toggle button — not separate play/pause elements</td>
+      </tr>
+      <tr>
+        <td>Audio Playback — Play/Pause</td>
+        <td><span class="tag-gesture">Tap</span> toggle</td>
+        <td>Audio Player</td>
+        <td>Same screen</td>
+        <td>None</td>
+        <td>0ms</td>
+        <td>Single toggle button. Controls min 56×56dp.</td>
+      </tr>
+      <tr>
+        <td>RT Broadcast — Start</td>
+        <td><span class="tag-gesture">Tap</span></td>
+        <td>Home / any</td>
+        <td>Same screen (streaming state)</td>
+        <td>None</td>
+        <td>0ms</td>
+        <td>Button switches to streaming state. Status bar updates. Notification fires.</td>
+      </tr>
+      <tr>
+        <td>Back Navigation</td>
+        <td><span class="tag-gesture">Swipe Right</span> or Back btn</td>
+        <td>Sub-screen</td>
+        <td>Previous screen</td>
+        <td>Slide right</td>
+        <td>200ms ease-in-out</td>
+        <td>Android back gesture. Back arrow in top-left as alternative.</td>
+      </tr>
+      <tr>
+        <td>More Menu</td>
+        <td><span class="tag-gesture">Tap</span> ⋮ (kebab)</td>
+        <td>Media item / header</td>
+        <td>Dropdown menu</td>
+        <td>Fade + scale from anchor</td>
+        <td>150ms ease-out</td>
+        <td>Material 3 menu. Use more_vert icon — not horizontal dots, not iOS chevron.</td>
+      </tr>
+      <tr>
+        <td>Settings</td>
+        <td><span class="tag-gesture">Tap</span></td>
+        <td>Home (overflow)</td>
+        <td>Settings Screen</td>
+        <td>Slide up</td>
+        <td>200ms</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Covert Mode Toggle</td>
+        <td><span class="tag-gesture">Tap</span> toggle → confirm</td>
+        <td>Settings</td>
+        <td>Settings (covert state)</td>
+        <td>None</td>
+        <td>0ms</td>
+        <td>Requires 2-tap: toggle then confirm dialog. PIN required to exit covert mode.</td>
+      </tr>
+      <tr>
+        <td>Programmable Button Config</td>
+        <td><span class="tag-gesture">Tap</span></td>
+        <td>Settings</td>
+        <td>Action picker (inline)</td>
+        <td>Expand in-place</td>
+        <td>150ms</td>
+        <td>No second screen. Picker reveals inline. Select action → done. 1 interaction.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══════════ 9. SCREEN INVENTORY ══════════ -->
+<section id="screens">
+  <div class="section-label">09</div>
+  <h2>Screen Inventory</h2>
+
+  <div class="callout callout-warn">
+    <strong>Incomplete Flows Identified</strong>
+    Screens marked ⚠ have incomplete prototype connections per instructor feedback. Priority: resolve before submission.
+  </div>
+
+  <h3 class="subsection">Authentication</h3>
+  <div class="screen-grid">
+    <div class="screen-card">
+      <div class="sc-name">Device Off</div>
+      <div class="sc-state">state: power-off</div>
+      <div class="sc-flow">Power button → Lock Screen</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Lock Screen</div>
+      <div class="sc-state">state: locked</div>
+      <div class="sc-flow">Swipe up → PIN Login</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">PIN Login</div>
+      <div class="sc-state">state: auth</div>
+      <div class="sc-flow">Correct PIN → Home. Wrong PIN → Error state.</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Lock Screen (Light)</div>
+      <div class="sc-state">state: locked / light mode</div>
+      <div class="sc-flow">Same flow as dark lock screen</div>
+    </div>
+  </div>
+
+  <h3 class="subsection">Home &amp; Status</h3>
+  <div class="screen-grid">
+    <div class="screen-card">
+      <div class="sc-name">Home / Unlocked</div>
+      <div class="sc-state">state: idle</div>
+      <div class="sc-flow">Shows: station channel, timestamp, device status, last media type. FAB → capture. Slider → record.</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Check Device Indicators</div>
+      <div class="sc-state">state: status-view</div>
+      <div class="sc-flow">Battery %, signal strength, recording capacity, GPS status</div>
+    </div>
+    <div class="screen-card incomplete">
+      <div class="sc-name">Covert Home</div>
+      <div class="sc-state">state: covert-active</div>
+      <div class="sc-flow">Darkened screen. Touch to activate. PIN required to exit covert mode.</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Push to Talk — Talking</div>
+      <div class="sc-state">state: PTT-active-tx</div>
+      <div class="sc-flow">PTT button held → overlay shows transmit state</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Push to Talk — Receiving</div>
+      <div class="sc-state">state: PTT-active-rx</div>
+      <div class="sc-flow">Incoming audio → overlay shows receive state</div>
+    </div>
+  </div>
+
+  <h3 class="subsection">Recording</h3>
+  <div class="screen-grid">
+    <div class="screen-card">
+      <div class="sc-name">Toggle Record — Active</div>
+      <div class="sc-state">state: recording</div>
+      <div class="sc-flow">Red indicator · Timer · Tap FAB to stop · Slider back to stop</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Toggle Record — Idle</div>
+      <div class="sc-state">state: standby</div>
+      <div class="sc-flow">Pre-buffer active · Yellow indicator · Awaiting trigger</div>
+    </div>
+    <div class="screen-card incomplete">
+      <div class="sc-name">Video Upload Prompt</div>
+      <div class="sc-state">state: post-record</div>
+      <div class="sc-flow">After stop: prompt to tag + name file → upload. File naming: BWC-YYYYMMDD-NNN</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Upload Notification</div>
+      <div class="sc-state">state: uploading</div>
+      <div class="sc-flow">Progress indicator → success notification when complete</div>
+    </div>
+  </div>
+
+  <h3 class="subsection">Media Library</h3>
+  <div class="screen-grid">
+    <div class="screen-card">
+      <div class="sc-name">Media — Video</div>
+      <div class="sc-state">state: list</div>
+      <div class="sc-flow">Sorted by date. Tap item → video player. Long press → multi-select.</div>
+    </div>
+    <div class="screen-card incomplete">
+      <div class="sc-name">Video Player</div>
+      <div class="sc-state">state: playback</div>
+      <div class="sc-flow">Large play/pause toggle. Scrubber with start/end markers. Duration visible. Tags editable.</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Media — Photo</div>
+      <div class="sc-state">state: grid</div>
+      <div class="sc-flow">Divided by date sections. Tap → single view. Upload icon is metadata — not near action buttons.</div>
+    </div>
+    <div class="screen-card incomplete">
+      <div class="sc-name">Single Photo View</div>
+      <div class="sc-state">state: detail</div>
+      <div class="sc-flow">Shows only related photos. Metadata panel. Delete via ⋮ menu, not inline button.</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Media — Audio</div>
+      <div class="sc-state">state: list</div>
+      <div class="sc-flow">Audio files with transcript preview. Tag audio files. Play/pause toggle per item.</div>
+    </div>
+    <div class="screen-card incomplete">
+      <div class="sc-name">Audio Player</div>
+      <div class="sc-state">state: playback</div>
+      <div class="sc-flow">Large controls (56dp). Transcript view. Tag editing. Delete via ⋮ only.</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Multi-select (Photo)</div>
+      <div class="sc-state">state: select-1 / select-2+</div>
+      <div class="sc-flow">Checkbox appears. Selection count in header. Delete action in action bar.</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Delete Confirmation</div>
+      <div class="sc-state">state: confirm-delete</div>
+      <div class="sc-flow">Modal: file count, destructive red confirm, cancel. Cannot be undone — state this clearly.</div>
+    </div>
+  </div>
+
+  <h3 class="subsection">Notifications &amp; Emergency</h3>
+  <div class="screen-grid">
+    <div class="screen-card">
+      <div class="sc-name">View System Notifications</div>
+      <div class="sc-state">state: list</div>
+      <div class="sc-flow">Criticality-coded items. Clear All → empty state. Tap item → detail or related screen.</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Emergency Alert 1</div>
+      <div class="sc-state">state: triggered</div>
+      <div class="sc-flow">Full-screen overlay. Auto-records. Contacts EMS. Acknowledge required.</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Emergency Alert 2</div>
+      <div class="sc-state">state: acknowledged</div>
+      <div class="sc-flow">Minimized to status bar. Returns to prior screen. Badge persists.</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Contacting EMS</div>
+      <div class="sc-state">state: connecting</div>
+      <div class="sc-flow">Intermediate state while EMS dispatch confirms receipt</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Shutting Down</div>
+      <div class="sc-state">state: shutdown</div>
+      <div class="sc-flow">Power button held 3s → confirmation → saves all open recordings before shutdown</div>
+    </div>
+  </div>
+
+  <h3 class="subsection">Settings</h3>
+  <div class="screen-grid">
+    <div class="screen-card">
+      <div class="sc-name">Settings Menu</div>
+      <div class="sc-state">state: main</div>
+      <div class="sc-flow">All text 14px min — no grey below #666. Physical button config, covert mode, brightness, text size.</div>
+    </div>
+    <div class="screen-card incomplete">
+      <div class="sc-name">Programmable Button 1</div>
+      <div class="sc-state">state: config</div>
+      <div class="sc-flow">Inline action picker. Select → immediate save. No second screen. Can also set to: Take Photo.</div>
+    </div>
+    <div class="screen-card incomplete">
+      <div class="sc-name">Programmable Button 2</div>
+      <div class="sc-state">state: config</div>
+      <div class="sc-flow">Inline action picker. Can also set to: RT Broadcast. Shows recording + LAD status in button 2 context.</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">RT Broadcasting / Emergency</div>
+      <div class="sc-state">state: settings-section</div>
+      <div class="sc-flow">Configure auto-record on emergency, broadcast channel, agency-defined settings</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Dark Mode</div>
+      <div class="sc-state">state: toggle</div>
+      <div class="sc-flow">Toggle light/dark/auto. Immediate preview on toggle.</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Text Size</div>
+      <div class="sc-state">state: scale</div>
+      <div class="sc-flow">5 options. Live preview in settings screen. Min size never goes below 12px system minimum.</div>
+    </div>
+    <div class="screen-card">
+      <div class="sc-name">Screen Brightness</div>
+      <div class="sc-state">state: slider</div>
+      <div class="sc-flow">Slider control. Auto-dim available. Covert mode overrides to minimum.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div>
+    <span>BWC Style Guide v2</span> &nbsp;·&nbsp; CIM 422/622 Grad Requirements &nbsp;·&nbsp; Body Worn Camera UI
+  </div>
+  <div>
+    Device: Android · 360×640px · 229ppi &nbsp;·&nbsp; 2025
+  </div>
+</footer>
+
+</body>
+</html>

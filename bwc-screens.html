@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BWC Screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Roboto', sans-serif; background: #E8E8E8; }
+
+/* ── Tokens ── */
+:root {
+  --black:     #000000;
+  --white:     #FFFFFF;
+  --off-white: #F0F0F0;
+  --blue:      #1B42AC;
+  --yellow:    #F59E0B;
+  --green:     #064E3B;
+  --dark-red:  #7F0000;
+  --red:       #991B1B;
+  --alert-red: #DC2626;
+  --dark-bg:   #171D1B;
+  --dark-surf: #323232;
+  --dark-surf2:#3A3A3A;
+  --border:    #D9D3D3;
+}
+
+/* ── Layout wrapper ── */
+.page { padding: 48px; background: #E0E0E0; }
+.pair-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 16px;
+  margin-top: 48px;
+}
+.pair-label:first-child { margin-top: 0; }
+.pair {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+.mode-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+/* ── Phone shell ── */
+.phone {
+  width: 360px;
+  height: 640px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+.phone.light { background: #F0F0F0; }
+.phone.dark  { background: var(--dark-bg); }
+
+/* ── Status bar ── */
+.status-bar {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+.light .status-bar { background: #000; }
+.dark  .status-bar { background: #0D1210; }
+
+.sb-left  { display: flex; align-items: center; gap: 6px; }
+.sb-right { display: flex; align-items: center; gap: 5px; }
+
+.station-badge {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 100px;
+  background: var(--yellow);
+  color: #000;
+  letter-spacing: 0.04em;
+}
+.sb-time { font-size: 10px; font-weight: 700; color: #fff; }
+.sb-icon { font-size: 9px; color: rgba(255,255,255,0.8); }
+.sb-battery {
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.sb-rec {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--alert-red);
+  letter-spacing: 0.06em;
+}
+
+/* recording status bar */
+.status-bar.recording-bar { background: #1A0000; }
+
+/* ── App bar ── */
+.app-bar {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 4px;
+  flex-shrink: 0;
+  position: relative;
+}
+.light .app-bar { background: #fff; border-bottom: 1px solid #E8E8E8; }
+.dark  .app-bar { background: var(--dark-surf); border-bottom: 1px solid #444; }
+
+.app-bar-back {
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+.dark .app-bar-back { color: var(--yellow); }
+
+.app-bar-title {
+  flex: 1;
+  font-size: 20px;
+  font-weight: 700;
+  padding-left: 4px;
+}
+.light .app-bar-title { color: var(--black); }
+.dark  .app-bar-title { color: var(--white); }
+
+.app-bar-actions { display: flex; align-items: center; }
+.icon-btn {
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 50%;
+  color: #555;
+  flex-shrink: 0;
+}
+.dark .icon-btn { color: #aaa; }
+
+/* overflow dropdown */
+.overflow-menu {
+  position: absolute;
+  top: 52px;
+  right: 8px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+  width: 200px;
+  z-index: 100;
+  overflow: hidden;
+}
+.dark .overflow-menu { background: var(--dark-surf2); }
+
+.overflow-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.overflow-item:last-child { border-bottom: none; }
+.light .overflow-item { color: #000; }
+.dark  .overflow-item { color: #fff; border-bottom-color: rgba(255,255,255,0.08); }
+.overflow-item:hover { background: rgba(0,0,0,0.04); }
+.overflow-icon { font-size: 18px; width: 24px; text-align: center; color: #555; }
+.dark .overflow-icon { color: #aaa; }
+
+/* ── Content area ── */
+.content {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+.light .content { background: var(--off-white); }
+.dark  .content { background: var(--dark-bg); }
+
+/* ── Bottom nav ── */
+.bottom-nav {
+  height: 56px;
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+.light .bottom-nav { background: #fff; border-top: 1px solid #E8E8E8; }
+.dark  .bottom-nav { background: var(--dark-surf); border-top: 1px solid #444; }
+
+.nav-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  position: relative;
+}
+.nav-tab.active::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 20%; right: 20%;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+}
+.light .nav-tab.active::after { background: var(--blue); }
+.dark  .nav-tab.active::after { background: var(--yellow); }
+
+.nav-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+.nav-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.light .nav-tab .nav-label     { color: #888; }
+.light .nav-tab.active .nav-label { color: var(--blue); }
+.dark  .nav-tab .nav-label     { color: #999; }
+.dark  .nav-tab.active .nav-label { color: var(--yellow); }
+
+/* ── HOME SCREEN ── */
+.home-content { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+
+.home-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.officer-block { display: flex; align-items: center; gap: 10px; }
+.officer-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: #333;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.dark .officer-avatar { background: #444; }
+.officer-text { }
+.officer-name {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.light .officer-name { color: #888; }
+.dark  .officer-name { color: #999; }
+.officer-id {
+  font-size: 13px;
+  font-weight: 700;
+}
+.light .officer-id { color: var(--black); }
+.dark  .officer-id { color: var(--white); }
+
+.alert-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--yellow);
+  color: #000;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 100px;
+}
+
+.record-card {
+  border-radius: 12px;
+  padding: 20px;
+}
+.light .record-card { background: #fff; }
+.dark  .record-card { background: var(--dark-surf); }
+
+.program-name {
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.light .program-name { color: var(--black); }
+.dark  .program-name { color: var(--white); }
+
+.rec-indicator-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  width: fit-content;
+  margin: 0 auto;
+}
+.pill-standby  { background: #E8E8E8; color: #888; }
+.dark .pill-standby { background: #2A2A2A; color: #999; }
+.pill-recording { background: var(--red); color: #fff; }
+.pill-prebuf { background: var(--yellow); color: #000; }
+
+.rec-dot-pill {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.pill-standby  .rec-dot-pill { background: #ccc; }
+.pill-recording .rec-dot-pill { background: #fff; }
+.pill-prebuf .rec-dot-pill   { background: #000; }
+
+.timer-block {
+  text-align: center;
+  margin-bottom: 12px;
+}
+.timer-value {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+.light .timer-value { color: var(--black); }
+.dark  .timer-value { color: var(--white); }
+
+.last-captured-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.light .last-captured-label { color: #888; }
+.dark  .last-captured-label { color: #999; }
+
+.media-card {
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.light .media-card { background: #fff; }
+.dark  .media-card { background: var(--dark-surf); }
+
+.media-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.media-card-type {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.light .media-card-type { color: var(--blue); }
+.dark  .media-card-type { color: var(--yellow); }
+.media-card-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+.light .media-card-title { color: var(--black); }
+.dark  .media-card-title { color: var(--white); }
+.media-card-duration {
+  font-size: 12px;
+  font-weight: 700;
+}
+.light .media-card-duration { color: #888; }
+.dark  .media-card-duration { color: #999; }
+.media-card-meta {
+  font-size: 11px;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.light .media-card-meta { color: #888; }
+.dark  .media-card-meta { color: #999; }
+.geo-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--alert-red);
+  flex-shrink: 0;
+}
+
+/* ── MEDIA TABS ── */
+.tab-bar {
+  display: flex;
+  padding: 0 16px;
+  flex-shrink: 0;
+}
+.light .tab-bar { background: #fff; border-bottom: 1px solid #E8E8E8; }
+.dark  .tab-bar { background: var(--dark-surf); border-bottom: 1px solid #444; }
+
+.tab-item {
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+}
+.light .tab-item { color: #888; }
+.dark  .tab-item { color: #999; }
+.tab-item.active { }
+.light .tab-item.active { color: var(--blue); }
+.dark  .tab-item.active { color: var(--yellow); }
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 8px; right: 8px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+}
+.light .tab-item.active::after { background: var(--blue); }
+.dark  .tab-item.active::after { background: var(--yellow); }
+
+/* ── AUDIO LIST ── */
+.scroll-list {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.audio-item {
+  border-radius: 12px;
+  padding: 12px 14px;
+  position: relative;
+}
+.light .audio-item { background: #fff; border: 1px solid #E8E8E8; }
+.dark  .audio-item { background: var(--dark-surf); border: 1px solid #3A3A3A; }
+
+.audio-item-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.audio-mic-icon {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.light .audio-mic-icon { background: #EEF2FF; }
+.dark  .audio-mic-icon { background: #1A2040; }
+
+.audio-meta { flex: 1; }
+.audio-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+.light .audio-title { color: var(--black); }
+.dark  .audio-title { color: var(--white); }
+
+.audio-date {
+  font-size: 11px;
+  margin-top: 1px;
+}
+.light .audio-date { color: #888; }
+.dark  .audio-date { color: #999; }
+
+.audio-duration {
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.light .audio-duration { color: #888; }
+.dark  .audio-duration { color: #999; }
+
+/* waveform placeholder */
+.waveform {
+  height: 28px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(27,66,172,0.15) 0px, rgba(27,66,172,0.15) 2px,
+    transparent 2px, transparent 5px,
+    rgba(27,66,172,0.25) 5px, rgba(27,66,172,0.25) 7px,
+    transparent 7px, transparent 10px,
+    rgba(27,66,172,0.1) 10px, rgba(27,66,172,0.1) 12px,
+    transparent 12px, transparent 15px
+  );
+  margin-bottom: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.waveform-progress {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 35%;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(27,66,172,0.5) 0px, rgba(27,66,172,0.5) 2px,
+    transparent 2px, transparent 5px,
+    rgba(27,66,172,0.7) 5px, rgba(27,66,172,0.7) 7px,
+    transparent 7px, transparent 10px,
+    rgba(27,66,172,0.4) 10px, rgba(27,66,172,0.4) 12px,
+    transparent 12px, transparent 15px
+  );
+}
+.dark .waveform {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(245,158,11,0.15) 0px, rgba(245,158,11,0.15) 2px,
+    transparent 2px, transparent 5px,
+    rgba(245,158,11,0.25) 5px, rgba(245,158,11,0.25) 7px,
+    transparent 7px, transparent 10px
+  );
+}
+.dark .waveform-progress {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(245,158,11,0.5) 0px, rgba(245,158,11,0.5) 2px,
+    transparent 2px, transparent 5px,
+    rgba(245,158,11,0.7) 5px, rgba(245,158,11,0.7) 7px,
+    transparent 7px, transparent 10px
+  );
+}
+
+.audio-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.play-toggle {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.dark .play-toggle { background: var(--yellow); color: #000; }
+
+.audio-time {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.light .audio-time { color: #888; }
+.dark  .audio-time { color: #999; }
+
+.audio-tags-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.tag-chip.active { background: var(--blue); color: white; }
+.tag-chip.outline { border: 1.5px solid var(--blue); color: var(--blue); }
+.dark .tag-chip.active { background: var(--yellow); color: #000; }
+.dark .tag-chip.outline { border-color: var(--yellow); color: var(--yellow); }
+.tag-chip.add-tag { }
+.light .tag-chip.add-tag { border: 1.5px dashed #ccc; color: #aaa; }
+.dark  .tag-chip.add-tag { border: 1.5px dashed #555; color: #999; }
+
+/* upload status badge */
+.upload-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.upload-done  { color: var(--green); }
+.upload-pending { color: var(--yellow); }
+
+/* audio item more */
+.audio-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+.audio-item-more {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  color: #888;
+  flex-shrink: 0;
+}
+
+/* select mode */
+.checkbox-circle {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.checkbox-circle.checked { background: var(--blue); border-color: var(--blue); }
+.checkbox-circle.checked::after { content: '✓'; color: white; font-size: 12px; font-weight: 700; }
+
+/* select action bar */
+.select-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 12px 16px;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.light .select-action-bar { background: #fff; border-top: 1px solid #E8E8E8; }
+.dark  .select-action-bar { background: var(--dark-surf); border-top: 1px solid #444; }
+
+.btn {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn-primary  { background: var(--blue); color: white; }
+.btn-secondary { background: transparent; color: var(--blue); border: 2px solid var(--blue); }
+.btn-danger   { background: var(--dark-red); color: white; }
+.btn-ghost    { background: transparent; color: #888; border: 2px solid #ccc; }
+.dark .btn-primary  { background: var(--yellow); color: #000; }
+.dark .btn-secondary { color: var(--yellow); border-color: var(--yellow); }
+.dark .btn-ghost { border-color: #555; color: #888; }
+
+.delete-fab {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--dark-red);
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+/* selection count header */
+.selection-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+  height: 56px;
+  flex-shrink: 0;
+}
+.light .selection-header { background: var(--blue); }
+.dark  .selection-header { background: #1A2A60; }
+.selection-count {
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+}
+
+/* ── PHOTO GRID ── */
+.photo-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 12px 12px 6px;
+}
+.light .photo-section-label { color: #888; }
+.dark  .photo-section-label { color: #999; }
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 0 12px;
+}
+.photo-thumb {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.photo-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+.photo-thumb.thumb-police { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); }
+.photo-thumb.thumb-yellow { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+.photo-thumb.thumb-night  { background: linear-gradient(135deg, #0d0d0d 0%, #1a0a0a 100%); }
+.photo-thumb.thumb-blue   { background: linear-gradient(135deg, #1B42AC 0%, #0E2770 100%); }
+.photo-thumb.thumb-green  { background: linear-gradient(135deg, #064E3B 0%, #022c22 100%); }
+
+.photo-checkbox-overlay {
+  position: absolute;
+  top: 6px; left: 6px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.8);
+  background: rgba(0,0,0,0.2);
+  display: flex; align-items: center; justify-content: center;
+}
+.photo-checkbox-overlay.checked {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.photo-checkbox-overlay.checked::after { content: '✓'; color: white; font-size: 11px; font-weight: 700; }
+
+/* ── SINGLE PHOTO VIEW ── */
+.photo-view-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+.photo-view-placeholder {
+  width: 100%;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+.police-scene { background: linear-gradient(135deg, #0a0a1a 0%, #1a1030 40%, #0a0a0a 100%); }
+.police-scene2 { background: linear-gradient(135deg, #0d1520 0%, #1a0d0d 50%, #200d0d 100%); }
+
+.metadata-panel {
+  padding: 16px;
+}
+.metadata-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.metadata-key {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.light .metadata-key { color: #888; }
+.dark  .metadata-key { color: #999; }
+.metadata-val {
+  font-size: 13px;
+  font-weight: 500;
+}
+.light .metadata-val { color: var(--black); }
+.dark  .metadata-val { color: var(--white); }
+.metadata-divider {
+  height: 1px;
+  margin: 10px 0;
+}
+.light .metadata-divider { background: #E8E8E8; }
+.dark  .metadata-divider { background: #3A3A3A; }
+
+.upload-meta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+.upload-meta-done    { background: #ECFDF5; color: var(--green); }
+.upload-meta-pending { background: #FFFBEB; color: #92400E; }
+.dark .upload-meta-done    { background: #022c22; color: #34D399; }
+.dark .upload-meta-pending { background: #3A2800; color: var(--yellow); }
+
+/* ── SETTINGS ── */
+.settings-list { padding: 0; }
+
+.settings-section-header {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 16px 16px 8px;
+}
+.light .settings-section-header { color: var(--blue); }
+.dark  .settings-section-header { color: var(--yellow); }
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  gap: 14px;
+  cursor: pointer;
+}
+.light .settings-item { border-bottom: 1px solid #F0F0F0; background: #fff; }
+.dark  .settings-item { border-bottom: 1px solid #3A3A3A; background: var(--dark-surf); }
+
+.settings-item-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.icon-blue   { background: #EEF2FF; }
+.icon-red    { background: #FEF2F2; }
+.icon-green  { background: #ECFDF5; }
+.icon-yellow { background: #FFFBEB; }
+.icon-grey   { background: #F0F0F0; }
+.dark .icon-blue   { background: #1A2040; }
+.dark .icon-red    { background: #3A1010; }
+.dark .icon-green  { background: #0a1a10; }
+.dark .icon-yellow { background: #2A1A00; }
+.dark .icon-grey   { background: #3A3A3A; }
+
+.settings-item-text { flex: 1; }
+.settings-item-label {
+  font-size: 14px;
+  font-weight: 700;
+}
+.light .settings-item-label { color: var(--black); }
+.dark  .settings-item-label { color: var(--white); }
+.settings-item-desc {
+  font-size: 12px;
+  margin-top: 1px;
+}
+.light .settings-item-desc { color: #666; }
+.dark  .settings-item-desc { color: #999; }
+
+.settings-item-chevron { color: #bbb; font-size: 14px; }
+
+/* toggle switch */
+.toggle {
+  width: 44px; height: 24px;
+  border-radius: 12px;
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.toggle-on  { background: var(--blue); }
+.toggle-off { background: #ccc; }
+.dark .toggle-on  { background: var(--yellow); }
+.toggle-knob {
+  position: absolute;
+  top: 3px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: white;
+}
+.toggle-on  .toggle-knob { left: 23px; }
+.toggle-off .toggle-knob { left: 3px; }
+
+/* inline action picker */
+.action-picker {
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 16px 12px;
+  border: 1.5px solid var(--blue);
+}
+.dark .action-picker { border-color: var(--yellow); }
+.action-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.light .action-option { color: var(--black); border-bottom: 1px solid #F0F0F0; background: #fff; }
+.dark  .action-option { color: var(--white); border-bottom: 1px solid #3A3A3A; background: var(--dark-surf); }
+.action-option:last-child { border-bottom: none; }
+.action-option.selected { }
+.light .action-option.selected { background: #EEF2FF; }
+.dark  .action-option.selected { background: #1A2040; }
+.action-selected-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  margin-left: auto;
+}
+.dark .action-selected-dot { background: var(--yellow); }
+
+/* covert warning */
+.covert-warning {
+  font-size: 11px;
+  padding: 8px 16px;
+  line-height: 1.4;
+}
+.light .covert-warning { color: #888; }
+.dark  .covert-warning { color: #999; }
+
+/* ── MORE MENU / OVERFLOW ── */
+.more-menu-screen .app-bar { position: relative; }
+
+/* ── MODAL OVERLAY ── */
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 24px;
+}
+.modal-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+}
+.dark .modal-card { background: var(--dark-surf); }
+.modal-icon { font-size: 28px; margin-bottom: 12px; }
+.modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.light .modal-title { color: var(--black); }
+.dark  .modal-title { color: var(--white); }
+.modal-body {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.light .modal-body { color: #444; }
+.dark  .modal-body { color: #aaa; }
+.modal-actions { display: flex; gap: 10px; }
+.modal-actions .btn { flex: 1; }
+
+/* ── SCROLLABLE CONTENT ── */
+.scroll-content {
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── SPACER ── */
+.spacer { flex: 1; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ═══════════════════════════════════════════════════════
+     HOME SCREENS
+═══════════════════════════════════════════════════════ -->
+<div class="pair-label">Home Screen — Standby</div>
+<div class="pair">
+  <div>
+    <div class="mode-label">Light Mode</div>
+    <div class="phone light" id="home-standby-light">
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <div class="sb-left">
+          <span class="station-badge">CH 1 · TAC</span>
+          <span class="sb-time">14:23</span>
+        </div>
+        <div class="sb-right">
+          <span class="sb-icon">📶</span>
+          <span class="sb-icon">🔒</span>
+          <span class="sb-battery">🔋 100%</span>
+        </div>
+      </div>
+      <!-- App bar -->
+      <div class="app-bar">
+        <div class="app-bar-title">Neighborhood Watch</div>
+        <div class="app-bar-actions">
+          <div class="icon-btn">⋮</div>
+        </div>
+      </div>
+      <!-- Content -->
+      <div class="content">
+        <div class="home-content">
+          <div class="home-header-row">
+            <div class="officer-block">
+              <div class="officer-avatar">👮</div>
+              <div class="officer-text">
+                <div class="officer-name">Welcome,</div>
+                <div class="officer-id">Officer ID: 00032</div>
+              </div>
+            </div>
+            <div class="alert-badge">🔔 2 Alerts</div>
+          </div>
+
+          <div class="record-card">
+            <div class="program-name">Neighborhood Watch</div>
+            <div class="rec-indicator-pill pill-standby">
+              <div class="rec-dot-pill"></div>
+              Standby
+            </div>
+          </div>
+
+          <div class="last-captured-label">Last Captured</div>
+          <div class="media-card">
+            <div class="media-card-header">
+              <div class="media-card-type">🎥 Video</div>
+              <div class="media-card-duration">08:24</div>
+            </div>
+            <div class="media-card-title">Traffic Stop – Route 45</div>
+            <div class="media-card-meta">
+              <div class="geo-dot"></div>
+              Feb 17, 2026 · 13:42 · Route 45 &amp; Main St
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom nav -->
+      <div class="bottom-nav">
+        <div class="nav-tab"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab active"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="mode-label">Dark Mode</div>
+    <div class="phone dark" id="home-standby-dark">
+      <div class="status-bar">
+        <div class="sb-left">
+          <span class="station-badge">CH 1 · TAC</span>
+          <span class="sb-time">14:23</span>
+        </div>
+        <div class="sb-right">
+          <span class="sb-icon">📶</span>
+          <span class="sb-icon">🔒</span>
+          <span class="sb-battery">🔋 100%</span>
+        </div>
+      </div>
+      <div class="app-bar">
+        <div class="app-bar-title">Neighborhood Watch</div>
+        <div class="app-bar-actions"><div class="icon-btn">⋮</div></div>
+      </div>
+      <div class="content">
+        <div class="home-content">
+          <div class="home-header-row">
+            <div class="officer-block">
+              <div class="officer-avatar">👮</div>
+              <div class="officer-text">
+                <div class="officer-name">Welcome,</div>
+                <div class="officer-id" style="color:#fff;">Officer ID: 00032</div>
+              </div>
+            </div>
+            <div class="alert-badge">🔔 2 Alerts</div>
+          </div>
+          <div class="record-card">
+            <div class="program-name">Neighborhood Watch</div>
+            <div class="rec-indicator-pill pill-standby" style="background:#2A2A2A;color:#999;">
+              <div class="rec-dot-pill" style="background:#444;"></div>Standby
+            </div>
+          </div>
+          <div class="last-captured-label">Last Captured</div>
+          <div class="media-card">
+            <div class="media-card-header">
+              <div class="media-card-type">🎥 Video</div>
+              <div class="media-card-duration">08:24</div>
+            </div>
+            <div class="media-card-title">Traffic Stop – Route 45</div>
+            <div class="media-card-meta">
+              <div class="geo-dot"></div>
+              Feb 17, 2026 · 13:42 · Route 45 &amp; Main St
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab active"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── HOME RECORDING ─── -->
+<div class="pair-label">Home Screen — Recording Active</div>
+<div class="pair">
+  <div>
+    <div class="mode-label">Light Mode</div>
+    <div class="phone light" id="home-recording-light">
+      <div class="status-bar recording-bar">
+        <div class="sb-left">
+          <span class="station-badge">CH 1 · TAC</span>
+          <span class="sb-rec">⏺ REC</span>
+          <span class="sb-time" style="color:rgba(255,255,255,0.7);">14:23</span>
+        </div>
+        <div class="sb-right">
+          <span class="sb-icon">📶</span>
+          <span class="sb-battery">🔋 100%</span>
+        </div>
+      </div>
+      <div class="app-bar" style="border-bottom-color:#FFE8E8;">
+        <div class="app-bar-title">Neighborhood Watch</div>
+        <div class="app-bar-actions"><div class="icon-btn">⋮</div></div>
+      </div>
+      <div class="content">
+        <div class="home-content">
+          <div class="home-header-row">
+            <div class="officer-block">
+              <div class="officer-avatar">👮</div>
+              <div class="officer-text">
+                <div class="officer-name">Welcome,</div>
+                <div class="officer-id">Officer ID: 00032</div>
+              </div>
+            </div>
+            <div class="alert-badge">🔔 2 Alerts</div>
+          </div>
+          <div class="record-card">
+            <div class="program-name">Neighborhood Watch</div>
+            <div class="timer-block">
+              <div class="timer-value">0:42</div>
+            </div>
+            <div class="rec-indicator-pill pill-recording" style="margin-bottom:0;">
+              <div class="rec-dot-pill"></div>
+              Recording
+            </div>
+          </div>
+          <div class="last-captured-label">Last Captured</div>
+          <div class="media-card">
+            <div class="media-card-header">
+              <div class="media-card-type">🎥 Video</div>
+              <div class="media-card-duration">08:24</div>
+            </div>
+            <div class="media-card-title">Traffic Stop – Route 45</div>
+            <div class="media-card-meta">
+              <div class="geo-dot"></div>
+              Feb 17, 2026 · 13:42 · Route 45 &amp; Main St
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab active"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="mode-label">Dark Mode</div>
+    <div class="phone dark" id="home-recording-dark">
+      <div class="status-bar recording-bar">
+        <div class="sb-left">
+          <span class="station-badge">CH 1 · TAC</span>
+          <span class="sb-rec">⏺ REC</span>
+          <span class="sb-time" style="color:rgba(255,255,255,0.5);">14:23</span>
+        </div>
+        <div class="sb-right">
+          <span class="sb-icon">📶</span>
+          <span class="sb-battery">🔋 100%</span>
+        </div>
+      </div>
+      <div class="app-bar" style="background:#1A0000;border-bottom:1px solid #3A0000;">
+        <div class="app-bar-title" style="color:#fff;">Neighborhood Watch</div>
+        <div class="app-bar-actions"><div class="icon-btn">⋮</div></div>
+      </div>
+      <div class="content">
+        <div class="home-content">
+          <div class="home-header-row">
+            <div class="officer-block">
+              <div class="officer-avatar">👮</div>
+              <div class="officer-text">
+                <div class="officer-name">Welcome,</div>
+                <div class="officer-id" style="color:#fff;">Officer ID: 00032</div>
+              </div>
+            </div>
+            <div class="alert-badge">🔔 2 Alerts</div>
+          </div>
+          <div class="record-card">
+            <div class="program-name">Neighborhood Watch</div>
+            <div class="timer-block">
+              <div class="timer-value" style="color:#fff;">0:42</div>
+            </div>
+            <div class="rec-indicator-pill pill-recording" style="margin-bottom:0;">
+              <div class="rec-dot-pill"></div>Recording
+            </div>
+          </div>
+          <div class="last-captured-label">Last Captured</div>
+          <div class="media-card">
+            <div class="media-card-header">
+              <div class="media-card-type">🎥 Video</div>
+              <div class="media-card-duration">08:24</div>
+            </div>
+            <div class="media-card-title" style="color:#fff;">Traffic Stop – Route 45</div>
+            <div class="media-card-meta">
+              <div class="geo-dot"></div>
+              Feb 17, 2026 · 13:42 · Route 45 &amp; Main St
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab active"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     AUDIO SCREENS
+═══════════════════════════════════════════════════════ -->
+<div class="pair-label">Media Library — Audio</div>
+<div class="pair">
+  <div>
+    <div class="mode-label">Light Mode</div>
+    <div class="phone light" id="audio-light">
+      <div class="status-bar">
+        <div class="sb-left"><span class="station-badge">CH 1 · TAC</span><span class="sb-time">14:23</span></div>
+        <div class="sb-right"><span class="sb-icon">📶</span><span class="sb-battery">🔋 100%</span></div>
+      </div>
+      <div class="app-bar">
+        <div class="app-bar-back">←</div>
+        <div class="app-bar-title">Media</div>
+        <div class="app-bar-actions"><div class="icon-btn">⋮</div></div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item">Video</div>
+        <div class="tab-item">Photo</div>
+        <div class="tab-item active">Audio</div>
+      </div>
+      <div class="content">
+        <div class="scroll-list">
+          <!-- Audio item 1 -->
+          <div class="audio-item">
+            <div class="audio-item-top">
+              <div class="audio-item-header" style="margin-bottom:0;">
+                <div class="audio-mic-icon">🎙</div>
+                <div class="audio-meta">
+                  <div class="audio-title">Traffic Stop – Route 45</div>
+                  <div class="audio-date">Feb 17, 2026 · 10:59</div>
+                </div>
+                <div class="audio-duration">06:22</div>
+              </div>
+              <div class="audio-item-more">⋮</div>
+            </div>
+            <div class="waveform"><div class="waveform-progress"></div></div>
+            <div class="audio-controls-row">
+              <div class="play-toggle">▶</div>
+              <div class="audio-time">0:00 / 6:22</div>
+              <div style="flex:1;"></div>
+              <span class="upload-status upload-done">✓ Uploaded</span>
+            </div>
+            <div class="audio-tags-row">
+              <span class="tag-chip active">Traffic Stop</span>
+              <span class="tag-chip add-tag">+ Tag</span>
+            </div>
+          </div>
+          <!-- Audio item 2 -->
+          <div class="audio-item">
+            <div class="audio-item-top">
+              <div class="audio-item-header" style="margin-bottom:0;">
+                <div class="audio-mic-icon">🎙</div>
+                <div class="audio-meta">
+                  <div class="audio-title">Welfare Check – Oak Ave</div>
+                  <div class="audio-date">Feb 25, 2026 · 06:22</div>
+                </div>
+                <div class="audio-duration">03:41</div>
+              </div>
+              <div class="audio-item-more">⋮</div>
+            </div>
+            <div class="waveform"><div class="waveform-progress" style="width:0%;"></div></div>
+            <div class="audio-controls-row">
+              <div class="play-toggle">▶</div>
+              <div class="audio-time">0:00 / 3:41</div>
+              <div style="flex:1;"></div>
+              <span class="upload-status upload-pending">⏳ Pending</span>
+            </div>
+            <div class="audio-tags-row">
+              <span class="tag-chip outline">Welfare Check</span>
+              <span class="tag-chip add-tag">+ Tag</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="select-action-bar" style="border-top:none;background:transparent;justify-content:flex-end;padding-bottom:8px;">
+        <button class="btn btn-primary">Select</button>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab active"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="mode-label">Dark Mode</div>
+    <div class="phone dark" id="audio-dark">
+      <div class="status-bar">
+        <div class="sb-left"><span class="station-badge">CH 1 · TAC</span><span class="sb-time">14:23</span></div>
+        <div class="sb-right"><span class="sb-icon">📶</span><span class="sb-battery">🔋 100%</span></div>
+      </div>
+      <div class="app-bar">
+        <div class="app-bar-back">←</div>
+        <div class="app-bar-title">Media</div>
+        <div class="app-bar-actions"><div class="icon-btn">⋮</div></div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item">Video</div>
+        <div class="tab-item">Photo</div>
+        <div class="tab-item active">Audio</div>
+      </div>
+      <div class="content">
+        <div class="scroll-list">
+          <div class="audio-item">
+            <div class="audio-item-top">
+              <div class="audio-item-header" style="margin-bottom:0;">
+                <div class="audio-mic-icon" style="background:#1A2040;">🎙</div>
+                <div class="audio-meta">
+                  <div class="audio-title" style="color:#fff;">Traffic Stop – Route 45</div>
+                  <div class="audio-date">Feb 17, 2026 · 10:59</div>
+                </div>
+                <div class="audio-duration">06:22</div>
+              </div>
+              <div class="audio-item-more">⋮</div>
+            </div>
+            <div class="waveform"><div class="waveform-progress"></div></div>
+            <div class="audio-controls-row">
+              <div class="play-toggle" style="background:var(--yellow);color:#000;">▶</div>
+              <div class="audio-time">0:00 / 6:22</div>
+              <div style="flex:1;"></div>
+              <span class="upload-status upload-done">✓ Uploaded</span>
+            </div>
+            <div class="audio-tags-row">
+              <span class="tag-chip active" style="background:var(--yellow);color:#000;">Traffic Stop</span>
+              <span class="tag-chip add-tag">+ Tag</span>
+            </div>
+          </div>
+          <div class="audio-item">
+            <div class="audio-item-top">
+              <div class="audio-item-header" style="margin-bottom:0;">
+                <div class="audio-mic-icon" style="background:#1A2040;">🎙</div>
+                <div class="audio-meta">
+                  <div class="audio-title" style="color:#fff;">Welfare Check – Oak Ave</div>
+                  <div class="audio-date">Feb 25, 2026 · 06:22</div>
+                </div>
+                <div class="audio-duration">03:41</div>
+              </div>
+              <div class="audio-item-more">⋮</div>
+            </div>
+            <div class="waveform"><div class="waveform-progress" style="width:0%;"></div></div>
+            <div class="audio-controls-row">
+              <div class="play-toggle" style="background:var(--yellow);color:#000;">▶</div>
+              <div class="audio-time">0:00 / 3:41</div>
+              <div style="flex:1;"></div>
+              <span class="upload-status upload-pending">⏳ Pending</span>
+            </div>
+            <div class="audio-tags-row">
+              <span class="tag-chip outline">Welfare Check</span>
+              <span class="tag-chip add-tag">+ Tag</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="select-action-bar" style="border-top:none;background:transparent;justify-content:flex-end;padding-bottom:8px;">
+        <button class="btn btn-primary">Select</button>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab active"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── AUDIO SELECT MODE ─── -->
+<div class="pair-label">Media Library — Audio (Select Mode)</div>
+<div class="pair">
+  <div>
+    <div class="mode-label">Light Mode</div>
+    <div class="phone light" id="audio-select-light">
+      <div class="status-bar">
+        <div class="sb-left"><span class="station-badge">CH 1 · TAC</span><span class="sb-time">14:23</span></div>
+        <div class="sb-right"><span class="sb-icon">📶</span><span class="sb-battery">🔋 100%</span></div>
+      </div>
+      <div class="selection-header" style="background:var(--blue);">
+        <div class="app-bar-back" style="color:white;width:36px;">✕</div>
+        <div class="selection-count">1 Selected</div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item">Video</div>
+        <div class="tab-item">Photo</div>
+        <div class="tab-item active">Audio</div>
+      </div>
+      <div class="content">
+        <div class="scroll-list">
+          <div class="audio-item" style="border:2px solid var(--blue);">
+            <div class="audio-item-top">
+              <div class="audio-item-header" style="margin-bottom:0;">
+                <div class="checkbox-circle checked"></div>
+                <div class="audio-mic-icon">🎙</div>
+                <div class="audio-meta">
+                  <div class="audio-title">Traffic Stop – Route 45</div>
+                  <div class="audio-date">Feb 17, 2026 · 10:59</div>
+                </div>
+                <div class="audio-duration">06:22</div>
+              </div>
+            </div>
+            <div class="waveform" style="margin-top:8px;"><div class="waveform-progress"></div></div>
+            <div class="audio-controls-row" style="margin-top:4px;">
+              <div class="play-toggle" style="width:32px;height:32px;font-size:13px;">▶</div>
+              <div class="audio-time">0:00 / 6:22</div>
+            </div>
+          </div>
+          <div class="audio-item">
+            <div class="audio-item-top">
+              <div class="audio-item-header" style="margin-bottom:0;">
+                <div class="checkbox-circle"></div>
+                <div class="audio-mic-icon">🎙</div>
+                <div class="audio-meta">
+                  <div class="audio-title">Welfare Check – Oak Ave</div>
+                  <div class="audio-date">Feb 25, 2026 · 06:22</div>
+                </div>
+                <div class="audio-duration">03:41</div>
+              </div>
+            </div>
+            <div class="waveform" style="margin-top:8px;"><div class="waveform-progress" style="width:0%;"></div></div>
+            <div class="audio-controls-row" style="margin-top:4px;">
+              <div class="play-toggle" style="width:32px;height:32px;font-size:13px;">▶</div>
+              <div class="audio-time">0:00 / 3:41</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="select-action-bar">
+        <div class="delete-fab">🗑</div>
+        <button class="btn btn-ghost">Cancel</button>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab active"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="mode-label">Dark Mode</div>
+    <div class="phone dark" id="audio-select-dark">
+      <div class="status-bar">
+        <div class="sb-left"><span class="station-badge">CH 1 · TAC</span><span class="sb-time">14:23</span></div>
+        <div class="sb-right"><span class="sb-icon">📶</span><span class="sb-battery">🔋 100%</span></div>
+      </div>
+      <div class="selection-header" style="background:#1A2A60;">
+        <div class="app-bar-back" style="color:white;width:36px;">✕</div>
+        <div class="selection-count">1 Selected</div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item">Video</div>
+        <div class="tab-item">Photo</div>
+        <div class="tab-item active">Audio</div>
+      </div>
+      <div class="content">
+        <div class="scroll-list">
+          <div class="audio-item" style="border:2px solid var(--yellow);">
+            <div class="audio-item-top">
+              <div class="audio-item-header" style="margin-bottom:0;">
+                <div class="checkbox-circle checked" style="background:var(--yellow);border-color:var(--yellow);"></div>
+                <div class="audio-mic-icon" style="background:#1A2040;">🎙</div>
+                <div class="audio-meta">
+                  <div class="audio-title" style="color:#fff;">Traffic Stop – Route 45</div>
+                  <div class="audio-date">Feb 17, 2026 · 10:59</div>
+                </div>
+                <div class="audio-duration">06:22</div>
+              </div>
+            </div>
+            <div class="waveform" style="margin-top:8px;"><div class="waveform-progress"></div></div>
+            <div class="audio-controls-row" style="margin-top:4px;">
+              <div class="play-toggle" style="width:32px;height:32px;font-size:13px;background:var(--yellow);color:#000;">▶</div>
+              <div class="audio-time">0:00 / 6:22</div>
+            </div>
+          </div>
+          <div class="audio-item">
+            <div class="audio-item-top">
+              <div class="audio-item-header" style="margin-bottom:0;">
+                <div class="checkbox-circle"></div>
+                <div class="audio-mic-icon" style="background:#1A2040;">🎙</div>
+                <div class="audio-meta">
+                  <div class="audio-title" style="color:#fff;">Welfare Check – Oak Ave</div>
+                  <div class="audio-date">Feb 25, 2026 · 06:22</div>
+                </div>
+                <div class="audio-duration">03:41</div>
+              </div>
+            </div>
+            <div class="waveform" style="margin-top:8px;"><div class="waveform-progress" style="width:0%;"></div></div>
+            <div class="audio-controls-row" style="margin-top:4px;">
+              <div class="play-toggle" style="width:32px;height:32px;font-size:13px;background:var(--yellow);color:#000;">▶</div>
+              <div class="audio-time">0:00 / 3:41</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="select-action-bar">
+        <div class="delete-fab">🗑</div>
+        <button class="btn btn-ghost">Cancel</button>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab active"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PHOTO SCREENS
+═══════════════════════════════════════════════════════ -->
+<div class="pair-label">Media Library — Photo</div>
+<div class="pair">
+  <div>
+    <div class="mode-label">Light Mode</div>
+    <div class="phone light" id="photo-light">
+      <div class="status-bar">
+        <div class="sb-left"><span class="station-badge">CH 1 · TAC</span><span class="sb-time">14:23</span></div>
+        <div class="sb-right"><span class="sb-icon">📶</span><span class="sb-battery">🔋 100%</span></div>
+      </div>
+      <div class="app-bar">
+        <div class="app-bar-back">←</div>
+        <div class="app-bar-title">Media</div>
+        <div class="app-bar-actions"><div class="icon-btn">⋮</div></div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item">Video</div>
+        <div class="tab-item active">Photo</div>
+        <div class="tab-item">Audio</div>
+      </div>
+      <div class="content">
+        <div style="overflow:hidden;">
+          <div class="photo-section-label">Feb 17, 2026</div>
+          <div class="photo-grid">
+            <div class="photo-thumb thumb-police"><div class="photo-thumb-placeholder">👮</div></div>
+            <div class="photo-thumb thumb-yellow"><div class="photo-thumb-placeholder">🚧</div></div>
+            <div class="photo-thumb thumb-night"><div class="photo-thumb-placeholder">🚔</div></div>
+          </div>
+          <div class="photo-section-label" style="margin-top:8px;">Feb 12, 2026</div>
+          <div class="photo-grid">
+            <div class="photo-thumb thumb-blue"><div class="photo-thumb-placeholder">🔵</div></div>
+            <div class="photo-thumb thumb-green"><div class="photo-thumb-placeholder">🌿</div></div>
+            <div class="photo-thumb thumb-police"><div class="photo-thumb-placeholder">📷</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="select-action-bar" style="border-top:none;background:transparent;justify-content:flex-end;padding:8px 16px;">
+        <button class="btn btn-primary">Select</button>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab active"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="mode-label">Dark Mode</div>
+    <div class="phone dark" id="photo-dark">
+      <div class="status-bar">
+        <div class="sb-left"><span class="station-badge">CH 1 · TAC</span><span class="sb-time">14:23</span></div>
+        <div class="sb-right"><span class="sb-icon">📶</span><span class="sb-battery">🔋 100%</span></div>
+      </div>
+      <div class="app-bar">
+        <div class="app-bar-back">←</div>
+        <div class="app-bar-title">Media</div>
+        <div class="app-bar-actions"><div class="icon-btn">⋮</div></div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item">Video</div>
+        <div class="tab-item active">Photo</div>
+        <div class="tab-item">Audio</div>
+      </div>
+      <div class="content">
+        <div>
+          <div class="photo-section-label">Feb 17, 2026</div>
+          <div class="photo-grid">
+            <div class="photo-thumb thumb-police"><div class="photo-thumb-placeholder">👮</div></div>
+            <div class="photo-thumb thumb-yellow"><div class="photo-thumb-placeholder">🚧</div></div>
+            <div class="photo-thumb thumb-night"><div class="photo-thumb-placeholder">🚔</div></div>
+          </div>
+          <div class="photo-section-label" style="margin-top:8px;">Feb 12, 2026</div>
+          <div class="photo-grid">
+            <div class="photo-thumb thumb-blue"><div class="photo-thumb-placeholder">🔵</div></div>
+            <div class="photo-thumb thumb-green"><div class="photo-thumb-placeholder">🌿</div></div>
+            <div class="photo-thumb thumb-police"><div class="photo-thumb-placeholder">📷</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="select-action-bar" style="border-top:none;background:transparent;justify-content:flex-end;padding:8px 16px;">
+        <button class="btn btn-primary">Select</button>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab active"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PHOTO SELECT MODE ─── -->
+<div class="pair-label">Media Library — Photo (Select Mode)</div>
+<div class="pair">
+  <div>
+    <div class="mode-label">Light Mode</div>
+    <div class="phone light" id="photo-select-light">
+      <div class="status-bar">
+        <div class="sb-left"><span class="station-badge">CH 1 · TAC</span><span class="sb-time">14:23</span></div>
+        <div class="sb-right"><span class="sb-icon">📶</span><span class="sb-battery">🔋 100%</span></div>
+      </div>
+      <div class="selection-header" style="background:var(--blue);">
+        <div class="app-bar-back" style="color:white;width:36px;">✕</div>
+        <div class="selection-count">2 Selected</div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item">Video</div>
+        <div class="tab-item active">Photo</div>
+        <div class="tab-item">Audio</div>
+      </div>
+      <div class="content">
+        <div>
+          <div class="photo-section-label">Feb 17, 2026</div>
+          <div class="photo-grid">
+            <div class="photo-thumb thumb-police" style="position:relative;">
+              <div class="photo-thumb-placeholder">👮</div>
+              <div class="photo-checkbox-overlay checked"></div>
+            </div>
+            <div class="photo-thumb thumb-yellow" style="position:relative;">
+              <div class="photo-thumb-placeholder">🚧</div>
+              <div class="photo-checkbox-overlay checked"></div>
+            </div>
+            <div class="photo-thumb thumb-night" style="position:relative;">
+              <div class="photo-thumb-placeholder">🚔</div>
+              <div class="photo-checkbox-overlay"></div>
+            </div>
+          </div>
+          <div class="photo-section-label" style="margin-top:8px;">Feb 12, 2026</div>
+          <div class="photo-grid">
+            <div class="photo-thumb thumb-blue" style="position:relative;">
+              <div class="photo-thumb-placeholder">🔵</div>
+              <div class="photo-checkbox-overlay"></div>
+            </div>
+            <div class="photo-thumb thumb-green" style="position:relative;">
+              <div class="photo-thumb-placeholder">🌿</div>
+              <div class="photo-checkbox-overlay"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="select-action-bar">
+        <div class="delete-fab">🗑</div>
+        <button class="btn btn-ghost">Cancel</button>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab active"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="mode-label">Dark Mode</div>
+    <div class="phone dark" id="photo-select-dark">
+      <div class="status-bar">
+        <div class="sb-left"><span class="station-badge">CH 1 · TAC</span><span class="sb-time">14:23</span></div>
+        <div class="sb-right"><span class="sb-icon">📶</span><span class="sb-battery">🔋 100%</span></div>
+      </div>
+      <div class="selection-header" style="background:#1A2A60;">
+        <div class="app-bar-back" style="color:white;width:36px;">✕</div>
+        <div class="selection-count">2 Selected</div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item">Video</div>
+        <div class="tab-item active">Photo</div>
+        <div class="tab-item">Audio</div>
+      </div>
+      <div class="content">
+        <div>
+          <div class="photo-section-label">Feb 17, 2026</div>
+          <div class="photo-grid">
+            <div class="photo-thumb thumb-police" style="position:relative;">
+              <div class="photo-thumb-placeholder">👮</div>
+              <div class="photo-checkbox-overlay checked" style="background:var(--yellow);border-color:var(--yellow);"></div>
+            </div>
+            <div class="photo-thumb thumb-yellow" style="position:relative;">
+              <div class="photo-thumb-placeholder">🚧</div>
+              <div class="photo-checkbox-overlay checked" style="background:var(--yellow);border-color:var(--yellow);"></div>
+            </div>
+            <div class="photo-thumb thumb-night" style="position:relative;">
+              <div class="photo-thumb-placeholder">🚔</div>
+              <div class="photo-checkbox-overlay"></div>
+            </div>
+          </div>
+          <div class="photo-section-label" style="margin-top:8px;">Feb 12, 2026</div>
+          <div class="photo-grid">
+            <div class="photo-thumb thumb-blue" style="position:relative;">
+              <div class="photo-thumb-placeholder">🔵</div>
+              <div class="photo-checkbox-overlay"></div>
+            </div>
+            <div class="photo-thumb thumb-green" style="position:relative;">
+              <div class="photo-thumb-placeholder">🌿</div>
+              <div class="photo-checkbox-overlay"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="select-action-bar">
+        <div class="delete-fab">🗑</div>
+        <button class="btn btn-ghost">Cancel</button>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab active"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SINGLE PHOTO VIEW ─── -->
+<div class="pair-label">Single Photo View</div>
+<div class="pair">
+  <div>
+    <div class="mode-label">Light Mode</div>
+    <div class="phone light" id="photo-detail-light">
+      <div class="status-bar">
+        <div class="sb-left"><span class="station-badge">CH 1 · TAC</span><span class="sb-time">14:23</span></div>
+        <div class="sb-right"><span class="sb-icon">📶</span><span class="sb-battery">🔋 100%</span></div>
+      </div>
+      <div class="app-bar">
+        <div class="app-bar-back">←</div>
+        <div class="app-bar-title">Photo Detail</div>
+        <div class="app-bar-actions"><div class="icon-btn">⋮</div></div>
+      </div>
+      <div class="content">
+        <div class="photo-view-placeholder police-scene">
+          <span style="font-size:48px;">👮🚔</span>
+        </div>
+        <div class="metadata-panel">
+          <div class="metadata-row">
+            <div class="metadata-key">Location</div>
+            <div class="metadata-val">Route 45 &amp; Main St</div>
+          </div>
+          <div class="metadata-row">
+            <div class="metadata-key">Date</div>
+            <div class="metadata-val">Feb 17, 2026</div>
+          </div>
+          <div class="metadata-row">
+            <div class="metadata-key">Time</div>
+            <div class="metadata-val">1:15 PM</div>
+          </div>
+          <div class="metadata-row">
+            <div class="metadata-key">Officer</div>
+            <div class="metadata-val">ID: 00032</div>
+          </div>
+          <div class="metadata-divider"></div>
+          <div class="metadata-row">
+            <div class="metadata-key">Upload</div>
+            <span class="upload-meta-badge upload-meta-done">✓ Uploaded to Cloud</span>
+          </div>
+          <div class="metadata-row" style="margin-top:8px;">
+            <div class="metadata-key">Tags</div>
+            <div style="display:flex;gap:6px;">
+              <span class="tag-chip active" style="height:22px;font-size:10px;">Traffic Stop</span>
+            </div>
+          </div>
+          <div style="font-size:10px;color:#aaa;margin-top:8px;text-align:center;">
+            To delete: tap ⋮ → Delete
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab active"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="mode-label">Dark Mode</div>
+    <div class="phone dark" id="photo-detail-dark">
+      <div class="status-bar">
+        <div class="sb-left"><span class="station-badge">CH 1 · TAC</span><span class="sb-time">14:23</span></div>
+        <div class="sb-right"><span class="sb-icon">📶</span><span class="sb-battery">🔋 100%</span></div>
+      </div>
+      <div class="app-bar">
+        <div class="app-bar-back">←</div>
+        <div class="app-bar-title">Photo Detail</div>
+        <div class="app-bar-actions"><div class="icon-btn">⋮</div></div>
+      </div>
+      <div class="content">
+        <div class="photo-view-placeholder police-scene2">
+          <span style="font-size:48px;">🚔💡</span>
+        </div>
+        <div class="metadata-panel">
+          <div class="metadata-row">
+            <div class="metadata-key">Location</div>
+            <div class="metadata-val" style="color:#fff;">Route 45 &amp; Main St</div>
+          </div>
+          <div class="metadata-row">
+            <div class="metadata-key">Date</div>
+            <div class="metadata-val" style="color:#fff;">Feb 17, 2026</div>
+          </div>
+          <div class="metadata-row">
+            <div class="metadata-key">Time</div>
+            <div class="metadata-val" style="color:#fff;">8:05 PM</div>
+          </div>
+          <div class="metadata-row">
+            <div class="metadata-key">Officer</div>
+            <div class="metadata-val" style="color:#fff;">ID: 00032</div>
+          </div>
+          <div class="metadata-divider"></div>
+          <div class="metadata-row">
+            <div class="metadata-key">Upload</div>
+            <span class="upload-meta-badge upload-meta-pending">⏳ Pending Upload</span>
+          </div>
+          <div class="metadata-row" style="margin-top:8px;">
+            <div class="metadata-key">Tags</div>
+            <div style="display:flex;gap:6px;">
+              <span class="tag-chip active" style="height:22px;font-size:10px;background:var(--yellow);color:#000;">Traffic Stop</span>
+            </div>
+          </div>
+          <div style="font-size:10px;color:#555;margin-top:8px;text-align:center;">
+            To delete: tap ⋮ → Delete
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab active"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MORE MENU (OVERFLOW)
+═══════════════════════════════════════════════════════ -->
+<div class="pair-label">More Menu — Overflow (more_vert)</div>
+<div class="pair">
+  <div>
+    <div class="mode-label">Light Mode</div>
+    <div class="phone light" id="more-light">
+      <div class="status-bar">
+        <div class="sb-left"><span class="station-badge">CH 1 · TAC</span><span class="sb-time">14:23</span></div>
+        <div class="sb-right"><span class="sb-icon">📶</span><span class="sb-battery">🔋 100%</span></div>
+      </div>
+      <div class="app-bar" style="position:relative;">
+        <div class="app-bar-title">Neighborhood Watch</div>
+        <div class="app-bar-actions"><div class="icon-btn" style="color:var(--blue);font-weight:700;">⋮</div></div>
+        <!-- Overflow dropdown -->
+        <div class="overflow-menu">
+          <div class="overflow-item">
+            <span class="overflow-icon">⚙</span> Settings
+          </div>
+          <div class="overflow-item">
+            <span class="overflow-icon">🎙</span> Voice Note
+          </div>
+          <div class="overflow-item">
+            <span class="overflow-icon">📷</span> Camera
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="home-content" style="filter:brightness(0.95);">
+          <div class="home-header-row">
+            <div class="officer-block">
+              <div class="officer-avatar">👮</div>
+              <div class="officer-text">
+                <div class="officer-name">Welcome,</div>
+                <div class="officer-id">Officer ID: 00032</div>
+              </div>
+            </div>
+            <div class="alert-badge">🔔 2 Alerts</div>
+          </div>
+          <div class="record-card">
+            <div class="program-name">Neighborhood Watch</div>
+            <div class="rec-indicator-pill pill-standby">
+              <div class="rec-dot-pill"></div>Standby
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab active"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="mode-label">Dark Mode</div>
+    <div class="phone dark" id="more-dark">
+      <div class="status-bar">
+        <div class="sb-left"><span class="station-badge">CH 1 · TAC</span><span class="sb-time">14:23</span></div>
+        <div class="sb-right"><span class="sb-icon">📶</span><span class="sb-battery">🔋 100%</span></div>
+      </div>
+      <div class="app-bar" style="position:relative;">
+        <div class="app-bar-title">Neighborhood Watch</div>
+        <div class="app-bar-actions"><div class="icon-btn" style="color:var(--yellow);font-weight:700;">⋮</div></div>
+        <div class="overflow-menu" style="background:var(--dark-surf2);box-shadow:0 4px 20px rgba(0,0,0,0.5);">
+          <div class="overflow-item" style="color:#fff;border-bottom-color:rgba(255,255,255,0.08);">
+            <span class="overflow-icon" style="color:#aaa;">⚙</span> Settings
+          </div>
+          <div class="overflow-item" style="color:#fff;border-bottom-color:rgba(255,255,255,0.08);">
+            <span class="overflow-icon" style="color:#aaa;">🎙</span> Voice Note
+          </div>
+          <div class="overflow-item" style="color:#fff;">
+            <span class="overflow-icon" style="color:#aaa;">📷</span> Camera
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="home-content" style="filter:brightness(0.6);">
+          <div class="home-header-row">
+            <div class="officer-block">
+              <div class="officer-avatar">👮</div>
+              <div class="officer-text">
+                <div class="officer-name">Welcome,</div>
+                <div class="officer-id" style="color:#fff;">Officer ID: 00032</div>
+              </div>
+            </div>
+            <div class="alert-badge">🔔 2 Alerts</div>
+          </div>
+          <div class="record-card">
+            <div class="program-name">Neighborhood Watch</div>
+            <div class="rec-indicator-pill pill-standby" style="background:#2A2A2A;color:#999;">
+              <div class="rec-dot-pill" style="background:#444;"></div>Standby
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab active"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SETTINGS
+═══════════════════════════════════════════════════════ -->
+<div class="pair-label">Settings</div>
+<div class="pair">
+  <div>
+    <div class="mode-label">Light Mode</div>
+    <div class="phone light" id="settings-light">
+      <div class="status-bar">
+        <div class="sb-left"><span class="station-badge">CH 1 · TAC</span><span class="sb-time">14:23</span></div>
+        <div class="sb-right"><span class="sb-icon">📶</span><span class="sb-battery">🔋 100%</span></div>
+      </div>
+      <div class="app-bar">
+        <div class="app-bar-back">←</div>
+        <div class="app-bar-title">Settings</div>
+      </div>
+      <div class="content">
+        <div class="settings-list">
+          <!-- Recording -->
+          <div class="settings-section-header">Recording</div>
+          <div class="settings-item">
+            <div class="settings-item-icon icon-red">⏺</div>
+            <div class="settings-item-text">
+              <div class="settings-item-label">Auto-Record on Emergency</div>
+              <div class="settings-item-desc">Starts recording when emergency button pressed</div>
+            </div>
+            <div class="toggle toggle-on"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-icon icon-yellow">⏸</div>
+            <div class="settings-item-text">
+              <div class="settings-item-label">Pre-Buffer Duration</div>
+              <div class="settings-item-desc">30 seconds</div>
+            </div>
+            <div class="settings-item-chevron">›</div>
+          </div>
+
+          <!-- Programmable Buttons -->
+          <div class="settings-section-header">Programmable Buttons</div>
+          <div class="settings-item">
+            <div class="settings-item-icon icon-blue">①</div>
+            <div class="settings-item-text">
+              <div class="settings-item-label">Button 1 — Take Photo</div>
+              <div class="settings-item-desc">Single press captures photo immediately</div>
+            </div>
+            <div class="settings-item-chevron">›</div>
+          </div>
+          <!-- Inline action picker -->
+          <div class="action-picker">
+            <div class="action-option selected">
+              <span>📷</span> Take Photo
+              <div class="action-selected-dot"></div>
+            </div>
+            <div class="action-option">
+              <span>⏺</span> Start/Stop Video
+            </div>
+            <div class="action-option">
+              <span>📡</span> RT Broadcast
+            </div>
+            <div class="action-option">
+              <span>🎙</span> Voice Note
+            </div>
+          </div>
+          <div class="settings-item" style="margin-top:-4px;">
+            <div class="settings-item-icon icon-blue">②</div>
+            <div class="settings-item-text">
+              <div class="settings-item-label">Button 2 — RT Broadcast</div>
+              <div class="settings-item-desc">Single press starts/stops live broadcast</div>
+            </div>
+            <div class="settings-item-chevron">›</div>
+          </div>
+
+          <!-- Privacy -->
+          <div class="settings-section-header">Privacy &amp; Covert</div>
+          <div class="settings-item">
+            <div class="settings-item-icon icon-grey">🕶</div>
+            <div class="settings-item-text">
+              <div class="settings-item-label">Covert Mode</div>
+              <div class="settings-item-desc">Suppresses all visual &amp; audible indicators</div>
+            </div>
+            <div class="toggle toggle-off"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="covert-warning">PIN required to exit covert mode once enabled.</div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="mode-label">Dark Mode</div>
+    <div class="phone dark" id="settings-dark">
+      <div class="status-bar">
+        <div class="sb-left"><span class="station-badge">CH 1 · TAC</span><span class="sb-time">14:23</span></div>
+        <div class="sb-right"><span class="sb-icon">📶</span><span class="sb-battery">🔋 100%</span></div>
+      </div>
+      <div class="app-bar">
+        <div class="app-bar-back">←</div>
+        <div class="app-bar-title">Settings</div>
+      </div>
+      <div class="content">
+        <div class="settings-list">
+          <div class="settings-section-header">Recording</div>
+          <div class="settings-item">
+            <div class="settings-item-icon icon-red">⏺</div>
+            <div class="settings-item-text">
+              <div class="settings-item-label">Auto-Record on Emergency</div>
+              <div class="settings-item-desc">Starts recording when emergency button pressed</div>
+            </div>
+            <div class="toggle toggle-on"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-icon icon-yellow">⏸</div>
+            <div class="settings-item-text">
+              <div class="settings-item-label">Pre-Buffer Duration</div>
+              <div class="settings-item-desc">30 seconds</div>
+            </div>
+            <div class="settings-item-chevron">›</div>
+          </div>
+          <div class="settings-section-header">Programmable Buttons</div>
+          <div class="settings-item">
+            <div class="settings-item-icon icon-blue">①</div>
+            <div class="settings-item-text">
+              <div class="settings-item-label">Button 1 — Take Photo</div>
+              <div class="settings-item-desc">Single press captures photo immediately</div>
+            </div>
+            <div class="settings-item-chevron">›</div>
+          </div>
+          <div class="action-picker" style="border-color:var(--yellow);">
+            <div class="action-option selected" style="background:#1A2A10;">
+              <span>📷</span> Take Photo
+              <div class="action-selected-dot" style="background:var(--yellow);"></div>
+            </div>
+            <div class="action-option">
+              <span>⏺</span> Start/Stop Video
+            </div>
+            <div class="action-option">
+              <span>📡</span> RT Broadcast
+            </div>
+            <div class="action-option">
+              <span>🎙</span> Voice Note
+            </div>
+          </div>
+          <div class="settings-item" style="margin-top:-4px;">
+            <div class="settings-item-icon icon-blue">②</div>
+            <div class="settings-item-text">
+              <div class="settings-item-label">Button 2 — RT Broadcast</div>
+              <div class="settings-item-desc">Single press starts/stops live broadcast</div>
+            </div>
+            <div class="settings-item-chevron">›</div>
+          </div>
+          <div class="settings-section-header">Privacy &amp; Covert</div>
+          <div class="settings-item">
+            <div class="settings-item-icon icon-grey">🕶</div>
+            <div class="settings-item-text">
+              <div class="settings-item-label">Covert Mode</div>
+              <div class="settings-item-desc">Suppresses all visual &amp; audible indicators</div>
+            </div>
+            <div class="toggle toggle-off"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="covert-warning">PIN required to exit covert mode once enabled.</div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab"><div class="nav-icon">🖼</div><div class="nav-label">Media</div></div>
+        <div class="nav-tab"><div class="nav-icon">🏠</div><div class="nav-label">Home</div></div>
+        <div class="nav-tab"><div class="nav-icon">🔔</div><div class="nav-label">Alerts</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end page -->
+</body>
+</html>
